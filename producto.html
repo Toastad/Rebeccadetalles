@@ -6,7 +6,11 @@
   <title>Producto - Detalles Barranquilla</title>
   <link rel="stylesheet" href="estilos-principal.css">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat|Poppins|Dancing+Script">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://www.w3schools.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <style>
     body,h1,h2,h3,h4,p,button,input,select,textarea { font-family: "Montserrat", sans-serif; }
@@ -20,13 +24,13 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 12px;
-      background: #E91E63;
+      background: #c9738b;
       box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     }
     .logo {
       font-weight: 700;
       color: white;
-      font-family: 'Dancing Script', cursive;
+      font-family: 'Pinyon Script', cursive;
       font-size: 30px;
       text-decoration: none;
       text-shadow: 0 2px 6px rgba(0,0,0,0.2);
@@ -68,7 +72,7 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
-    .breadcrumbs a { color: #c2185b; text-decoration: none; font-weight: 600; }
+    .breadcrumbs a { color: #b9677f; text-decoration: none; font-weight: 600; }
     .product-layout {
       display: grid;
       grid-template-columns: 1.06fr 1fr;
@@ -131,7 +135,7 @@
       cursor: pointer;
       flex: 0 0 auto;
     }
-    .thumb-btn.active { border-color: #E91E63; }
+    .thumb-btn.active { border-color: #c9738b; }
     .thumb-btn img {
       width: 100%;
       height: 100%;
@@ -205,7 +209,7 @@
     }
     .price-main {
       font-size: 34px;
-      color: #E91E63;
+      color: #c9738b;
       font-weight: 900;
       line-height: 1;
     }
@@ -232,7 +236,7 @@
       font-size: 13px;
       color: #444;
     }
-    .meta-item strong { color: #c2185b; display: block; margin-bottom: 2px; }
+    .meta-item strong { color: #b9677f; display: block; margin-bottom: 2px; }
 
     .config-box {
       margin-top: 10px;
@@ -260,7 +264,7 @@
       align-items: center;
       flex-wrap: wrap;
       font-weight: 800;
-      color: #c2185b;
+      color: #b9677f;
       font-size: 15px;
       line-height: 1.3;
       border-bottom: 1px solid #f2d5e1;
@@ -277,7 +281,7 @@
       font-size: 10px;
       letter-spacing: 0.2px;
       font-weight: 700;
-      color: #c2185b;
+      color: #b9677f;
       background: #ffe5f1;
       border: 1px solid #f3bdd5;
       border-radius: 999px;
@@ -295,7 +299,7 @@
     }
     .customizer-dropdown[open] > summary {
       background: linear-gradient(135deg, #ffe9f4, #fff7fb 72%);
-      color: #ad1457;
+      color: #a65a72;
       border-bottom-color: #efbfd3;
     }
     .customizer-dropdown[open] > summary::before {
@@ -304,11 +308,11 @@
     }
     .customizer-dropdown[open] > summary .caret {
       transform: rotate(180deg);
-      color: #ad1457;
+      color: #a65a72;
     }
     .customizer-dropdown[open] {
       animation: customizerBloom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 14px 28px rgba(233, 30, 99, 0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+      box-shadow: 0 14px 28px rgba(201, 115, 139, 0.1), inset 0 1px 0 rgba(255,255,255,0.9);
     }
     @keyframes customizerBloom {
       0% { transform: translateY(-2px) scaleY(0.985); }
@@ -317,7 +321,7 @@
     }
     .config-title {
       margin: 0 0 10px;
-      color: #c2185b;
+      color: #b9677f;
       font-size: 15px;
       font-weight: 800;
     }
@@ -376,7 +380,7 @@
     .config-field textarea:focus {
       outline: none;
       border-color: #e08cb0;
-      box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+      box-shadow: 0 0 0 3px rgba(201, 115, 139, 0.1);
       transform: translateY(-1px);
       background: #fff;
     }
@@ -419,11 +423,11 @@
     .color-checkbox-option.is-active {
       border-color: #e05b95;
       background: #ffe9f2;
-      box-shadow: 0 7px 16px rgba(233, 30, 99, 0.18);
+      box-shadow: 0 7px 16px rgba(201, 115, 139, 0.18);
       transform: translateY(-1px);
     }
     .color-checkbox-option.is-active span {
-      color: #ad1457;
+      color: #a65a72;
     }
     .color-checkbox-option.check-anim {
       animation: checkbox-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -432,7 +436,7 @@
       width: 14px;
       height: 14px;
       margin: 0;
-      accent-color: #e91e63;
+      accent-color: #c9738b;
     }
     @keyframes checkbox-pop {
       0% {
@@ -474,7 +478,7 @@
     .color-preview-label {
       font-size: 13px;
       font-weight: 700;
-      color: #c2185b;
+      color: #b9677f;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -487,6 +491,68 @@
       .color-preview-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
+    }
+
+    .variant-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .variant-card {
+      border: 1px solid #efbfd3;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .variant-card:hover {
+      transform: translateY(-1px);
+      border-color: #e495b8;
+      box-shadow: 0 8px 16px rgba(201, 115, 139, 0.12);
+    }
+    .variant-card.is-active {
+      border-color: #e05b95;
+      background: linear-gradient(180deg, #ffeff6 0%, #fff7fb 100%);
+      box-shadow: 0 10px 18px rgba(201, 115, 139, 0.18);
+      transform: translateY(-1px);
+    }
+    .variant-card.variant-offer {
+      border-color: #f0d89a;
+      background: linear-gradient(180deg, #fffaf0 0%, #fff5df 100%);
+    }
+    .variant-card.variant-offer.is-active {
+      border-color: #e0a900;
+      box-shadow: 0 10px 18px rgba(224, 169, 0, 0.2);
+      background: linear-gradient(180deg, #fff8e7 0%, #fff0c9 100%);
+    }
+    .variant-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #5a3650;
+      line-height: 1.25;
+    }
+    .variant-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: #b9677f;
+      white-space: nowrap;
+    }
+    .variant-badge {
+      margin-top: 5px;
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #875500;
+      background: #ffe7aa;
+      border: 1px solid #efce74;
+      border-radius: 999px;
+      padding: 2px 7px;
     }
 
     .config-field select.native-hidden {
@@ -512,7 +578,7 @@
       transition: color 0.22s ease, transform 0.22s ease;
     }
     .input-shell:focus-within::after {
-      color: #c2185b;
+      color: #b9677f;
       transform: translateY(-50%) scale(1.06);
     }
     .input-shell.shell-qty::after { content: "\f162"; }
@@ -556,12 +622,12 @@
     }
     .custom-picker.open .custom-picker-trigger {
       border-color: #e08cb0;
-      box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+      box-shadow: 0 0 0 3px rgba(201, 115, 139, 0.12);
       transform: translateY(-1px);
     }
     .custom-picker.open .custom-picker-trigger::after {
       transform: translateY(-50%) rotate(180deg);
-      color: #c2185b;
+      color: #b9677f;
     }
     .custom-picker-panel {
       position: absolute;
@@ -629,11 +695,11 @@
     }
     .custom-select.open .custom-select-trigger {
       border-color: #e08cb0;
-      box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+      box-shadow: 0 0 0 3px rgba(201, 115, 139, 0.12);
     }
     .custom-select.open .custom-select-trigger::after {
       transform: translateY(-50%) rotate(180deg);
-      color: #c2185b;
+      color: #b9677f;
     }
     .custom-select-panel {
       position: absolute;
@@ -679,11 +745,11 @@
     }
     .custom-select-item:hover {
       background: #fff3f9;
-      color: #ad1457;
+      color: #a65a72;
     }
     .custom-select-item.active {
       background: #ffe5f1;
-      color: #ad1457;
+      color: #a65a72;
       font-weight: 700;
     }
 
@@ -696,16 +762,16 @@
     .btn-main {
       border: none;
       border-radius: 9px;
-      background: #E91E63;
+      background: #c9738b;
       color: #fff;
       font-weight: 800;
       padding: 11px 12px;
       font-size: 13px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(233, 30, 99, 0.22);
+      box-shadow: 0 6px 16px rgba(201, 115, 139, 0.22);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .btn-main:hover { background: #c2185b; transform: translateY(-1px); box-shadow: 0 12px 24px rgba(233,30,99,0.3); }
+    .btn-main:hover { background: #b9677f; transform: translateY(-1px); box-shadow: 0 12px 24px rgba(201, 115, 139,0.3); }
     .btn-light {
       border: 1.5px solid #e0e0e0;
       border-radius: 9px;
@@ -717,7 +783,7 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .btn-light:hover { border-color: #c2185b; color: #c2185b; }
+    .btn-light:hover { border-color: #b9677f; color: #b9677f; }
     .status-msg {
       margin-top: 10px;
       font-size: 13px;
@@ -741,7 +807,7 @@
       color: #555;
       text-align: center;
     }
-    .trust-card i { color: #E91E63; font-size: 18px; margin-bottom: 5px; }
+    .trust-card i { color: #c9738b; font-size: 18px; margin-bottom: 5px; }
 
     .content-card {
       background: #fff;
@@ -795,7 +861,7 @@
     .related-info { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .related-info h4 { margin: 0; font-size: 16px; color: #333; }
     .related-info p { margin: 0; font-size: 13px; color: #666; }
-    .related-info .price { font-weight: 800; color: #E91E63; }
+    .related-info .price { font-weight: 800; color: #c9738b; }
 
     .bottom-nav {
       display: none;
@@ -804,7 +870,7 @@
       left: 0;
       width: 100%;
       background: white;
-      border-top: 2px solid #E91E63;
+      border-top: 2px solid #c9738b;
       z-index: 999;
       padding: 8px 0;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
@@ -817,7 +883,7 @@
       justify-content: center;
       gap: 4px;
       padding: 8px 0;
-      color: #E91E63;
+      color: #c9738b;
       text-decoration: none;
       background: none;
       border: none;
@@ -862,6 +928,7 @@
       .customizer-dropdown > summary::before { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="tema-coquette.css">
 </head>
 <body>
   <header class="topbar">
@@ -874,7 +941,7 @@
     </nav>
   </header>
 
-  <main class="product-page">
+  <main class="product-page paper-panel">
     <div class="breadcrumbs">
       <a id="crumbOrigin" href="desayunos.html">Volver</a>
       <span>/</span>
@@ -1081,7 +1148,7 @@
 
   <div id="imageViewer" class="image-viewer" onclick="closeImageViewer()">
     <button class="image-viewer-close" type="button" onclick="closeImageViewer()">&times;</button>
-    <img id="imageViewerImg" src="" alt="Vista completa" onclick="event.stopPropagation()">
+    <img loading="lazy" decoding="async" id="imageViewerImg" src="" alt="Vista completa" onclick="event.stopPropagation()">
   </div>
 
   <script>
@@ -1142,10 +1209,10 @@
       { id: 309, name: 'Corazon Deluxe', desc: 'Edicion premium con mas de 100 rosas y extras.', price: '500.000', img: 'IMG_0618.JPG', category: 'Fresas Personalizados', images: ['IMG_0618.JPG', 'Fresas.jpg'], contents: ['Diseno con mas de 100 rosas', 'Palabra personalizada con rosas', 'Globo love', 'Opciones con bebida y peluche'], shipping: '0', prepTime: '6-8 horas', note: 'Versiones de 550.000 y 650.000 disponibles' },
       { id: 310, name: 'Love Box', desc: 'Ramo de 12 rosas con fresas o Choco-Oreos en caja decorada. Caja rosada, blanca o roja.', price: '155.000', img: 'IMG_0612.JPG', category: 'Fresas Personalizados', images: ['IMG_0612.JPG', 'Fresas.jpg', 'IMG_0618.JPG'], contents: ['Ramo de 12 rosas con Astromelias o Follaje', 'Envoltura', 'Moño y decoración', '6 fresas o Oreos cubiertas con chocolate decoradas'], shipping: '0', prepTime: '4-5 horas', note: 'Colores disponibles: caja rosada, blanca o roja. No incluye domicilio' },
       // anchetas
-        { id: 401, name: 'Caja de Anchetas', desc: 'Caja con una variedad de productos.', price: '150.000', img: 'Anchetas.jpg', imageFolder: 'img/anchetas/', category: 'Cajas de Anchetas', images: ['Anchetas.jpg', 'IMG_0613.JPG'], contents: ['Productos variados', 'Tarjeta personalizada'], shipping: '0', prepTime: '2 horas', note: 'No incluye domicilio' },
+        { id: 401, name: 'Caja de Anchetas', desc: 'Caja con una variedad de productos.', price: '150.000', img: 'Anchetas.JPG', imageFolder: 'img/anchetas/', category: 'Cajas de Anchetas', images: ['Anchetas.JPG', 'IMG_0612.JPG'], contents: ['Productos variados', 'Tarjeta personalizada'], shipping: '0', prepTime: '2 horas', note: 'No incluye domicilio' },
       { id: 101, name: 'Caja de Suenos', desc: 'Detalle tipo ancheta con desayuno ligero y decoracion especial.', price: '100.000', img: 'Anchetas.JPG', category: 'Anchetas y Desayunos', images: ['Anchetas.JPG', 'IMG_0612.JPG'], contents: ['Jugo de naranja', 'Rollos de jamon y queso', 'Parfait con yogurt griego', 'Ensalada de frutas', 'Quesillo y marshmallows', 'Caja, tarjeta y decoracion'], shipping: '0', prepTime: '4-5 horas', note: 'No incluye domicilio' },
       { id: 102, name: 'Desayuno Aurora', desc: 'Bandeja dulce con frutas, waffle y opcion de globos.', price: '110.000', img: 'IMG_0618.JPG', category: 'Anchetas y Desayunos', images: ['IMG_0618.JPG', 'Anchetas.JPG', 'IMG_0612.JPG'], contents: ['Cafe frio sabor caramelo o jugo natural', 'Waffle en forma de corazon', 'Parfait con yogurt griego', 'Fresa decorada', 'Quesillo y caja decorada'], shipping: '0', prepTime: '4-5 horas', note: 'Version con globos disponible' },
-      { id: 103, name: 'Desayuno Buzon de Amor', desc: 'Desayuno premium con opcion de globos para fechas especiales.', price: '130.000', img: 'IMG_0612.JPG', category: 'Anchetas y Desayunos', images: ['IMG_0612.JPG', 'Anchetas.JPG'], contents: ['Jugo de naranja', 'Club sandwich', 'Parfait con yogurt griego', 'Brownie decorado', 'Ensalada de frutas', 'Caja, tarjeta y decoracion'], shipping: '0', prepTime: '4-5 horas', note: 'No incluye domicilio' },
+      { id: 103, name: 'Desayuno Buzon de Amor', desc: 'Desayuno tipo buzon para celebraciones especiales.', price: '130.000', img: 'img/desayunos/Desayuno Buzon de Amor/WhatsApp Image 2026-04-01 at 3.42.25 PM (1).jpeg', imageFolder: 'img/desayunos/Desayuno Buzon de Amor/', category: 'Clásicos', images: ['img/desayunos/Desayuno Buzon de Amor/WhatsApp Image 2026-04-01 at 3.42.24 PM.jpeg', 'img/desayunos/Desayuno Buzon de Amor/WhatsApp Image 2026-04-01 at 3.42.25 PM.jpeg', 'img/desayunos/Desayuno Buzon de Amor/WhatsApp Image 2026-04-01 at 3.42.25 PM (1).jpeg', 'img/desayunos/Desayuno Buzon de Amor/WhatsApp Image 2026-04-01 at 3.42.25 PM (2).jpeg'], contents: ['Jugo de naranja', 'Club sandwich', 'Parfait sin azucar con yogurt griego', 'Brownie decorado', 'Ensalada de frutas', 'Mashmellos', 'Quesillo', '2 Ferrero Roche', 'Caja, tarjeta y decoracion'], shipping: '0', prepTime: '4-5 horas', note: 'No incluye domicilio' },
       { id: 104, name: 'M de Amor', desc: 'Caja en forma de M con quesos, frutas y toque romantico.', price: '95.000', img: 'Anchetas.JPG', category: 'Cajas Especiales', images: ['Anchetas.JPG', 'IMG_0618.JPG'], contents: ['Seleccion de quesos artesanales', 'Crackers', 'Frutas frescas', 'Caja en forma de M', 'Lazo y tarjeta'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio' },
       { id: 105, name: 'M de Devocion', desc: 'Caja de regalo con fresas decoradas y tema especial.', price: '105.000', img: 'IMG_0612.JPG', category: 'Cajas Especiales', images: ['IMG_0612.JPG', 'Anchetas.JPG'], contents: ['Fresas cubiertas de chocolate rosa', 'Rosas eternas decorativas', 'Vela y detalle tematico', 'Caja en forma de M', 'Lazo y tarjeta'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio' },
       { id: 106, name: 'Dear Box Adore', desc: 'Caja premium con rosas de liston y vino espumoso.', price: '85.000', img: 'IMG_0618.JPG', category: 'Cajas Especiales', images: ['IMG_0618.JPG', 'IMG_0612.JPG', 'Anchetas.JPG'], contents: ['4-5 rosas tipo eternas', 'Vino espumoso JP Chenet', 'Caja decorada', 'Mono y tarjeta'], shipping: '0', prepTime: '4 horas', note: 'No incluye domicilio' },
@@ -1202,7 +1269,8 @@
       // Anchetas
       101: { hasFlowers: false, hasBalloons: true,  hasFoods: true  },
       102: { hasFlowers: false, hasBalloons: true,  hasFoods: true  },
-      103: { hasFlowers: false, hasBalloons: true,  hasFoods: true  },
+            103: { hasFlowers: false, hasBalloons: false, hasFoods: true,
+              variants: [{ name: 'Sin globos', price: '130.000' }, { name: 'Con globos', price: '150.000' }] },
       104: { hasFlowers: false, hasBalloons: false, hasFoods: true  },
       105: { hasFlowers: false, hasBalloons: false, hasFoods: true  },
       106: { hasFlowers: false, hasBalloons: false, hasFoods: false },
@@ -1240,38 +1308,24 @@
       const wrapper = document.getElementById('variantWrapper');
       if (!wrapper) return;
       if (cfg.variants && cfg.variants.length > 0) {
-        const hasSpecialOffers = cfg.variants.some(v => v.isSpecial);
-        
-        if (hasSpecialOffers) {
-          // Render as stylized option cards for better visual impact
-          wrapper.innerHTML = `
-            <div class="config-field full" style="margin-bottom:12px;">
-              <label style="color:#c2185b;font-weight:800;display:block;margin-bottom:10px;">Presentación / Variante</label>
-              <div id="variantCards" style="display:grid;gap:10px;">
-                ${cfg.variants.map((v, i) => `
-                  <div class="variant-card ${v.isSpecial ? 'variant-offer' : 'variant-normal'}" 
-                       onclick="selectVariant(${i})" 
-                       style="padding:12px;border-radius:8px;border:2px solid #ddd;cursor:pointer;transition:all 0.24s;text-align:center;${v.isSpecial ? 'background:#fff5e6;border-color:#FFB300;box-shadow:0 4px 12px rgba(255,179,0,0.2);' : 'background:#f9f9f9;'}">
-                    <div style="font-weight:700;color:#333;font-size:15px;${v.isSpecial ? 'color:#E91E63;' : ''}">${v.name}</div>
-                    <div style="font-size:14px;color:#999;margin-top:4px;">$${v.price}</div>
-                    ${v.isSpecial ? '<div style="margin-top:6px;font-size:12px;background:#FFB300;color:#fff;padding:3px 8px;border-radius:4px;display:inline-block;font-weight:700;">⭐ OFERTA</div>' : ''}
+        wrapper.innerHTML = `
+          <div class="config-field full" style="margin-bottom:8px;">
+            <label for="variantInput" style="color:#b9677f;font-weight:800;display:block;">Presentación / Variante</label>
+            <div id="variantCards" class="variant-grid">
+              ${cfg.variants.map((v, i) => `
+                <button type="button" class="variant-card ${v.isSpecial ? 'variant-offer' : ''}" data-variant-index="${i}" onclick="selectVariant(${i})">
+                  <div style="text-align:left;">
+                    <div class="variant-name">${v.name}</div>
+                    ${v.isSpecial ? '<span class="variant-badge">OFERTA</span>' : ''}
                   </div>
-                `).join('')}
-              </div>
-              <input type="hidden" id="variantInput" value="0" />
-            </div>`;
-        } else {
-          // Original select-based rendering
-          wrapper.innerHTML = `
-            <div class="config-field full" style="margin-bottom:6px;">
-              <label for="variantInput" style="color:#c2185b;font-weight:800;">Presentación / Variante</label>
-              <select id="variantInput" onchange="updatePriceFromVariant()" required>
-                ${cfg.variants.map((v, i) => `<option value="${i}">${v.name} — $${v.price}</option>`).join('')}
-              </select>
-            </div>`;
-        }
+                  <span class="variant-price">$${v.price}</span>
+                </button>
+              `).join('')}
+            </div>
+            <input type="hidden" id="variantInput" value="0" />
+          </div>`;
         initSelectAnimations();
-        updatePriceFromVariant();
+        selectVariant(0);
       } else {
         wrapper.innerHTML = '';
       }
@@ -1291,19 +1345,9 @@
       if (variantInput) {
         variantInput.value = String(index);
         updatePriceFromVariant();
-        // Highlight selected card
         const cards = document.querySelectorAll('.variant-card');
         cards.forEach((card, i) => {
-          if (i === index) {
-            card.style.borderColor = '#E91E63';
-            card.style.boxShadow = '0 4px 12px rgba(233, 30, 99, 0.3)';
-            card.style.background = card.classList.contains('variant-offer') ? '#fff5e6' : '#f0f0f0';
-          } else {
-            const isOffer = card.classList.contains('variant-offer');
-            card.style.borderColor = '#ddd';
-            card.style.boxShadow = isOffer ? '0 4px 12px rgba(255,179,0,0.2)' : 'none';
-            card.style.background = isOffer ? '#fff5e6' : '#f9f9f9';
-          }
+          card.classList.toggle('is-active', i === index);
         });
       }
     }
@@ -1377,14 +1421,14 @@
     function renderMainMedia() {
       const encodedMain = encodeURI(currentMedia || '');
       const mediaWrap = document.getElementById('mainMediaWrap');
-      mediaWrap.innerHTML = `<img class="slide-in-image" src="${encodedMain}" alt="${currentProduct.name}">`;
+      mediaWrap.innerHTML = `<img fetchpriority="high" decoding="async" class="slide-in-image" src="${encodedMain}" alt="${currentProduct.name}">`;
 
       const mainImg = mediaWrap.querySelector('img');
       if (mainImg) mainImg.addEventListener('click', openImageViewer);
 
       const thumbStrip = document.getElementById('thumbStrip');
       thumbStrip.innerHTML = productMedia
-        .map(src => `<button class="thumb-btn ${src === currentMedia ? 'active' : ''}" onclick="setMainMedia('${src}')"><img src="${encodeURI(src)}" alt="Miniatura"></button>`)
+        .map(src => `<button class="thumb-btn ${src === currentMedia ? 'active' : ''}" onclick="setMainMedia('${src}')"><img loading="lazy" decoding="async" src="${encodeURI(src)}" alt="Miniatura"></button>`)
         .join('');
     }
 
@@ -1614,7 +1658,7 @@
 
       document.getElementById('relatedGrid').innerHTML = list.map(item => `
         <article class="related-card" onclick="goToProduct(${item.id})">
-          <img src="${item.img}" alt="${item.name}">
+          <img loading="lazy" decoding="async" src="${item.img}" alt="${item.name}">
           <div class="related-info">
             <h4>${item.name}</h4>
             <p>${item.desc}</p>
@@ -1626,6 +1670,7 @@
 
     function getOriginFromId(id) {
       const n = Number(id);
+      if (n === 103) return 'desayunos';
       if (n >= 101 && n <= 199) return 'anchetas';
       if (n >= 201 && n <= 299) return 'floristeria';
       if (n >= 301 && n <= 399) return 'fresas';
@@ -1645,7 +1690,7 @@
       const cfg = getProductConfig(currentProduct.id);
       const isOutOfStock = cfg.stock === false || currentProduct.stock === false;
       if (isOutOfStock) {
-        alert('Este producto está sin stock por ahora.');
+        showToast('Este producto está sin stock por ahora.');
         return;
       }
 

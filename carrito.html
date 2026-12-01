@@ -6,7 +6,11 @@
   <title>Mi Carrito - Detalles Barranquilla</title>
   <link rel="stylesheet" href="estilos-principal.css">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat|Poppins|Dancing+Script">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://www.w3schools.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <style>
     body,h1,h2,h3,h4 {font-family: "Montserrat", sans-serif}
@@ -26,7 +30,7 @@
     .item-info { flex: 1; }
     .item-info h4 { margin: 0 0 4px 0; font-size: 16px; }
     .item-info p { margin: 0; color: #666; font-size: 14px; }
-    .item-price { font-weight: bold; color: #E91E63; font-size: 16px; min-width: 100px; text-align: right; }
+    .item-price { font-weight: bold; color: #c9738b; font-size: 16px; min-width: 100px; text-align: right; }
     .item-qty { display: flex; align-items: center; gap: 8px; }
     .qty-input { width: 50px; padding: 4px; border: 1px solid #ddd; border-radius: 4px; text-align: center; }
     .remove-btn { 
@@ -56,9 +60,9 @@
       margin-top: 24px;
     }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px; }
-    .summary-total { font-size: 20px; font-weight: bold; color: #E91E63; border-top: 2px solid #ddd; padding-top: 12px; }
+    .summary-total { font-size: 20px; font-weight: bold; color: #c9738b; border-top: 2px solid #ddd; padding-top: 12px; }
     .checkout-btn {
-      background: #E91E63;
+      background: #c9738b;
       color: white;
       border: none;
       padding: 16px 32px;
@@ -69,7 +73,7 @@
       width: 100%;
       margin-top: 16px;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 6px 20px rgba(233, 30, 99, 0.3);
+      box-shadow: 0 6px 20px rgba(201, 115, 139, 0.3);
       position: relative;
       overflow: hidden;
     }
@@ -87,8 +91,8 @@
       left: 100%;
     }
     .checkout-btn:hover { 
-      background: #c2185b; 
-      box-shadow: 0 12px 30px rgba(233, 30, 99, 0.4);
+      background: #b9677f; 
+      box-shadow: 0 12px 30px rgba(201, 115, 139, 0.4);
       transform: translateY(-3px);
     }
     .checkout-btn:active {
@@ -98,7 +102,7 @@
     .empty-cart i { font-size: 64px; color: #ddd; margin-bottom: 20px; }
     .empty-cart p { font-size: 18px; color: #999; }
     .continue-btn {
-      background: #E91E63;
+      background: #c9738b;
       color: white;
       padding: 12px 24px;
       border-radius: 8px;
@@ -107,13 +111,13 @@
       margin-top: 16px;
       font-weight: 600;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
-      border: 2px solid #E91E63;
+      box-shadow: 0 4px 12px rgba(201, 115, 139, 0.3);
+      border: 2px solid #c9738b;
     }
     .continue-btn:hover {
       background: transparent;
-      color: #E91E63;
-      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.2);
+      color: #c9738b;
+      box-shadow: 0 8px 20px rgba(201, 115, 139, 0.2);
       transform: translateY(-2px);
     }
     .continue-btn:active {
@@ -150,7 +154,7 @@
     }
     .customization-box h3 {
       margin: 0 0 12px 0;
-      color: #E91E63;
+      color: #c9738b;
       font-size: 18px;
     }
     .customization-grid {
@@ -191,8 +195,8 @@
       cursor: pointer;
       border: 1.5px solid #e6d5dc;
       background-image:
-        linear-gradient(45deg, transparent 50%, #E91E63 50%),
-        linear-gradient(135deg, #E91E63 50%, transparent 50%),
+        linear-gradient(45deg, transparent 50%, #c9738b 50%),
+        linear-gradient(135deg, #c9738b 50%, transparent 50%),
         linear-gradient(to right, #f9ecf1, #f9ecf1);
       background-position:
         calc(100% - 18px) calc(50% - 3px),
@@ -212,8 +216,8 @@
     .customization-field select:focus,
     .customization-field textarea:focus {
       outline: none;
-      border-color: #E91E63;
-      box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+      border-color: #c9738b;
+      box-shadow: 0 0 0 3px rgba(201, 115, 139, 0.12);
       background-color: #fff;
     }
     .customization-field textarea {
@@ -234,7 +238,7 @@
       left: 0;
       width: 100%;
       background: white;
-      border-top: 2px solid #E91E63;
+      border-top: 2px solid #c9738b;
       z-index: 999;
       padding: 8px 0;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
@@ -257,7 +261,7 @@
       justify-content: center;
       gap: 4px;
       padding: 8px 0;
-      color: #E91E63;
+      color: #c9738b;
       text-decoration: none;
       background: none;
       border: none;
@@ -268,10 +272,10 @@
       transition: transform 0.22s ease, color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
     .bottom-nav a:hover, .bottom-nav button:hover {
-      color: #c2185b;
-      background: rgba(233, 30, 99, 0.08);
+      color: #b9677f;
+      background: rgba(201, 115, 139, 0.08);
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(233, 30, 99, 0.18);
+      box-shadow: 0 6px 14px rgba(201, 115, 139, 0.18);
     }
     .bottom-nav a:active, .bottom-nav button:active {
       transform: translateY(0) scale(0.97);
@@ -304,31 +308,32 @@
     /* Account Modal Styles */
     .account-modal { display:none; position:fixed; z-index:5000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); overflow:auto; }
     .account-modal-content { background:#fff; margin:5% auto; border-radius:12px; max-width:450px; box-shadow:0 12px 40px rgba(0,0,0,0.3); overflow:hidden; }
-    .account-modal-header { background:linear-gradient(135deg,#E91E63,#c2185b); color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
+    .account-modal-header { background:linear-gradient(135deg,#c9738b,#b9677f); color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
     .account-modal-header h2 { margin:0; font-size:22px; }
     .account-modal-body { padding:24px; }
     .account-modal-body .form-group { margin-bottom:16px; }
     .account-modal-body label { display:block; font-weight:600; margin-bottom:6px; color:#333; }
     .account-modal-body input, .account-modal-body select { width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:14px; box-sizing:border-box; }
-    .account-modal-body input:focus, .account-modal-body select:focus { outline:none; border-color:#E91E63; box-shadow:0 0 0 2px rgba(233,30,99,0.1); }
+    .account-modal-body input:focus, .account-modal-body select:focus { outline:none; border-color:#c9738b; box-shadow:0 0 0 2px rgba(201, 115, 139,0.1); }
     .account-modal-footer { display:flex; gap:12px; padding:16px 24px; border-top:1px solid #f0f0f0; }
     .account-modal-footer button { flex:1; padding:12px; border:none; border-radius:8px; cursor:pointer; font-weight:600; font-size:14px; }
-    .btn-create { background:#E91E63; color:#fff; }
-    .btn-create:hover { background:#c2185b; }
+    .btn-create { background:#c9738b; color:#fff; }
+    .btn-create:hover { background:#b9677f; }
     .btn-cancel { background:#f0f0f0; color:#333; }
     .btn-cancel:hover { background:#e0e0e0; }
     .form-success { color:#4caf50; font-size:14px; margin-top:12px; text-align:center; }
   </style>
+  <link rel="stylesheet" href="tema-coquette.css">
 </head>
 <body class="w3-content" style="max-width:1200px">
   <header class="w3-bar w3-top w3-pink w3-xlarge" style="padding:8px 12px; position:fixed; width:100vw; left:0; top:0; z-index:1000; font-size:16px;">
-    <a href="Catalogo.html" class="w3-bar-item w3-wide" style="font-family:'Dancing Script', cursive; font-size:28px; font-weight:700; padding: 2px 8px; color:#fff; text-decoration:none; letter-spacing:0.3px; text-shadow: 0 2px 6px rgba(0,0,0,0.18);">Detalles Barranquilla</a>
+    <a href="Catalogo.html" class="w3-bar-item w3-wide" style="font-family:'Pinyon Script', cursive; font-size:28px; font-weight:700; padding: 2px 8px; color:#fff; text-decoration:none; letter-spacing:0.3px; text-shadow: 0 2px 6px rgba(0,0,0,0.18);">Detalles Barranquilla</a>
   </header>
 
   <div style="height:50px"></div>
 
-  <div class="cart-container">
-    <h2 class="w3-text-pink" style="text-align:center">🛒 Mi Carrito</h2>
+  <div class="cart-container paper-panel">
+    <h2 class="w3-text-pink" style="text-align:center">Mi Carrito</h2>
     <div id="cartContent"></div>
   </div>
 
@@ -385,7 +390,7 @@
         const remaining = entries.length - preview.length;
 
         const chips = preview
-          .map(entry => `<span style="font-size:12px; background:#fff3f8; color:#ad1457; border:1px solid #f5c7dc; border-radius:999px; padding:4px 8px;">${entry.label}: ${entry.value}</span>`)
+          .map(entry => `<span style="font-size:12px; background:#fff3f8; color:#a65a72; border:1px solid #f5c7dc; border-radius:999px; padding:4px 8px;">${entry.label}: ${entry.value}</span>`)
           .join('');
 
         const more = remaining > 0
@@ -415,7 +420,7 @@
         
         html += `
           <div class="cart-item">
-            <img src="${item.img}" alt="${item.name}" class="item-img">
+            <img loading="lazy" decoding="async" src="${item.img}" alt="${item.name}" class="item-img">
             <div class="item-info">
               <h4>${item.name}</h4>
               <p>${item.category}</p>
@@ -486,7 +491,7 @@
       const cart = JSON.parse(localStorage.getItem('detallesCart')) || [];
 
       if (cart.length === 0) {
-        alert('Tu carrito esta vacio. Agrega productos antes de continuar.');
+        showToast('Tu carrito esta vacio. Agrega productos antes de continuar.');
         return;
       }
 
@@ -515,7 +520,9 @@
       ].join('\n');
 
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      trackEvent('checkout_whatsapp'); window.open(whatsappUrl, '_blank');
+      trackEvent('checkout_whatsapp');
+      if (window.celebrateOrder) window.celebrateOrder();
+      window.open(whatsappUrl, '_blank');
     }
 
     loadCart();

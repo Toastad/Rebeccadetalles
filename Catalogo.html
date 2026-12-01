@@ -12,7 +12,11 @@
   <meta property="og:locale" content="es_CO" />
   <link rel="stylesheet" href="estilos-principal.css">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat|Poppins|Dancing+Script">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://www.w3schools.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <style>
@@ -22,7 +26,7 @@
       position: relative;
       min-height: 100%;
     }
-    .w3-sidebar a {font-family: "Poppins", sans-serif;}
+    .w3-sidebar a {font-family: "Montserrat", sans-serif;}
     .w3-pink {background-color:#F7C5CC!important; color:#fff!important;}
     .w3-hover-pink:hover {background-color:#F9AFC0!important;}
 
@@ -40,8 +44,8 @@
       background-attachment: scroll;
       background-repeat: repeat;
       background-image:
-        repeating-linear-gradient(125deg, rgba(233, 30, 99, 0.038) 0 1px, transparent 1px 54px),
-        repeating-linear-gradient(35deg, rgba(233, 30, 99, 0.032) 0 1px, transparent 1px 76px);
+        repeating-linear-gradient(125deg, rgba(201, 115, 139, 0.038) 0 1px, transparent 1px 54px),
+        repeating-linear-gradient(35deg, rgba(201, 115, 139, 0.032) 0 1px, transparent 1px 76px);
       background-size: 220px 220px, 280px 280px;
       background-position: 0 0;
     }
@@ -59,17 +63,17 @@
     }
     .page-decor::before {
       background-image:
-        linear-gradient(160deg, rgba(233, 30, 99, 0.022) 0 1px, transparent 1px),
-        linear-gradient(20deg, rgba(233, 30, 99, 0.018) 0 1px, transparent 1px);
+        linear-gradient(160deg, rgba(201, 115, 139, 0.022) 0 1px, transparent 1px),
+        linear-gradient(20deg, rgba(201, 115, 139, 0.018) 0 1px, transparent 1px);
       background-size: 420px 420px, 520px 520px;
       opacity: 0.72;
     }
     .page-decor::after {
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(233, 30, 99, 0.04) 0 72px, transparent 72px),
-        radial-gradient(circle at 82% 28%, rgba(233, 30, 99, 0.035) 0 58px, transparent 58px),
-        radial-gradient(circle at 26% 76%, rgba(233, 30, 99, 0.03) 0 64px, transparent 64px),
-        radial-gradient(circle at 74% 82%, rgba(233, 30, 99, 0.028) 0 52px, transparent 52px);
+        radial-gradient(circle at 18% 22%, rgba(201, 115, 139, 0.04) 0 72px, transparent 72px),
+        radial-gradient(circle at 82% 28%, rgba(201, 115, 139, 0.035) 0 58px, transparent 58px),
+        radial-gradient(circle at 26% 76%, rgba(201, 115, 139, 0.03) 0 64px, transparent 64px),
+        radial-gradient(circle at 74% 82%, rgba(201, 115, 139, 0.028) 0 52px, transparent 52px);
       opacity: 0.44;
     }
 
@@ -90,7 +94,7 @@
       backdrop-filter: blur(2px);
     }
     .sidebar-brand {
-      font-family: "Poppins", sans-serif;
+      font-family: "Montserrat", sans-serif;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.6px;
@@ -99,7 +103,7 @@
       margin: 0;
     }
     .sidebar-brand .sidebar-brand-icon {
-      color: #E91E63;
+      color: #c9738b;
       font-size: 17px;
       margin-top: 10px;
       display: inline-block;
@@ -126,7 +130,7 @@
       font-size: 15px;
       text-align: center;
       margin-right: 8px;
-      color: #E91E63;
+      color: #c9738b;
       opacity: 0.92;
     }
     .sidebar-link-text {
@@ -200,14 +204,14 @@
     .hero-cta {
       display: inline-block;
       text-decoration: none;
-      background: linear-gradient(135deg, #E91E63, #d81b60);
+      background: linear-gradient(135deg, #c9738b, #bf6a83);
       color: #fff;
       font-weight: 700;
       letter-spacing: 0.2px;
       border-radius: 999px;
       padding: 11px 22px;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 18px rgba(233, 30, 99, 0.35);
+      box-shadow: 0 8px 18px rgba(201, 115, 139, 0.35);
       transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
     .hero-cta:hover,
@@ -218,12 +222,12 @@
     }
     .hero-cta:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(233, 30, 99, 0.42);
+      box-shadow: 0 12px 24px rgba(201, 115, 139, 0.42);
       filter: brightness(1.04);
     }
     .hero-cta:active {
       transform: translateY(0) scale(0.98);
-      box-shadow: 0 6px 14px rgba(233, 30, 99, 0.3);
+      box-shadow: 0 6px 14px rgba(201, 115, 139, 0.3);
     }
     @media (max-width: 1024px) {
       .banner-text-overlay {
@@ -479,7 +483,7 @@
       left: 0;
       width: 100%;
       background: white;
-      border-top: 2px solid #E91E63;
+      border-top: 2px solid #c9738b;
       z-index: 999;
       padding: 8px 0;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
@@ -503,7 +507,7 @@
       justify-content: center;
       gap: 4px;
       padding: 8px 0;
-      color: #E91E63;
+      color: #c9738b;
       text-decoration: none;
       background: none;
       border: none;
@@ -514,10 +518,10 @@
       transition: transform 0.22s ease, color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
     .bottom-nav a:hover, .bottom-nav button:hover {
-      color: #c2185b;
-      background: rgba(233, 30, 99, 0.08);
+      color: #b9677f;
+      background: rgba(201, 115, 139, 0.08);
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(233, 30, 99, 0.18);
+      box-shadow: 0 6px 14px rgba(201, 115, 139, 0.18);
     }
     .bottom-nav a:active, .bottom-nav button:active {
       transform: translateY(0) scale(0.97);
@@ -531,7 +535,7 @@
     .w3-sidebar .w3-bar-item.w3-button:hover,
     .w3-bar .w3-button:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(233, 30, 99, 0.16);
+      box-shadow: 0 6px 14px rgba(201, 115, 139, 0.16);
     }
     .w3-sidebar .w3-bar-item.w3-button:active,
     .w3-bar .w3-button:active {
@@ -548,16 +552,16 @@
     }
     .w3-sidebar .w3-bar-item.w3-button:hover {
       transform: none !important;
-      box-shadow: 0 4px 10px rgba(233, 30, 99, 0.12);
+      box-shadow: 0 4px 10px rgba(201, 115, 139, 0.12);
     }
     .w3-sidebar .w3-bar-item.w3-button:active {
       transform: none !important;
-      background: rgba(233, 30, 99, 0.14);
-      box-shadow: inset 0 0 0 1px rgba(233, 30, 99, 0.16);
+      background: rgba(201, 115, 139, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(201, 115, 139, 0.16);
     }
 
     .brand-link {
-      font-family: 'Dancing Script', cursive;
+      font-family: 'Pinyon Script', cursive;
       font-size: 30px !important;
       font-weight: 700;
       color: #fff !important;
@@ -678,7 +682,7 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 800;
-      color: #c2185b;
+      color: #b9677f;
       background: #ffe7f1;
       border-radius: 999px;
       padding: 4px 8px;
@@ -715,7 +719,7 @@
     .request-box h4,
     .discount-box h4 {
       margin: 0 0 8px 0;
-      color: #c2185b;
+      color: #b9677f;
       font-size: 16px;
     }
     .request-tags {
@@ -728,7 +732,7 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 700;
-      color: #c2185b;
+      color: #b9677f;
       border: 1px solid #efbfd2;
       background: #fff5fa;
       border-radius: 999px;
@@ -772,7 +776,7 @@
     }
     .info-card h4 {
       margin: 0 0 8px 0;
-      color: #E91E63;
+      color: #c9738b;
       font-size: 16px;
     }
     .info-card p, .info-card li {
@@ -847,40 +851,41 @@
     /* Account Modal Styles */
     .account-modal { display:none; position:fixed; z-index:5000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); overflow:auto; }
     .account-modal-content { background:#fff; margin:5% auto; border-radius:12px; max-width:450px; box-shadow:0 12px 40px rgba(0,0,0,0.3); overflow:hidden; }
-    .account-modal-header { background:linear-gradient(135deg,#E91E63,#c2185b); color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
+    .account-modal-header { background:linear-gradient(135deg,#c9738b,#b9677f); color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
     .account-modal-header h2 { margin:0; font-size:22px; }
     .account-modal-body { padding:24px; }
     .account-modal-body .form-group { margin-bottom:16px; }
     .account-modal-body label { display:block; font-weight:600; margin-bottom:6px; color:#333; }
     .account-modal-body input, .account-modal-body select { width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:14px; box-sizing:border-box; }
-    .account-modal-body input:focus, .account-modal-body select:focus { outline:none; border-color:#E91E63; box-shadow:0 0 0 2px rgba(233,30,99,0.1); }
+    .account-modal-body input:focus, .account-modal-body select:focus { outline:none; border-color:#c9738b; box-shadow:0 0 0 2px rgba(201, 115, 139,0.1); }
     .account-modal-footer { display:flex; gap:12px; padding:16px 24px; border-top:1px solid #f0f0f0; }
     .account-modal-footer button { flex:1; padding:12px; border:none; border-radius:8px; cursor:pointer; font-weight:600; font-size:14px; }
-    .btn-create { background:#E91E63; color:#fff; }
-    .btn-create:hover { background:#c2185b; }
+    .btn-create { background:#c9738b; color:#fff; }
+    .btn-create:hover { background:#b9677f; }
     .btn-cancel { background:#f0f0f0; color:#333; }
     .btn-cancel:hover { background:#e0e0e0; }
     .form-success { color:#4caf50; font-size:14px; margin-top:12px; text-align:center; }
 
     /* Nuevo Footer Styles - Diseño Único */
-    .footer-main { background:#fff; padding:40px 24px 32px; border-top:3px solid #E91E63; }
+    .footer-main { background:#fff; padding:40px 24px 32px; border-top:3px solid #c9738b; }
     .footer-content { max-width:1200px; margin:0 auto; }
     .footer-top { display:grid; grid-template-columns:auto 1fr; gap:48px; margin-bottom:32px; align-items:flex-start; }
     .footer-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
     .footer-section { text-align:left; }
-    .footer-section h3 { color:#E91E63; font-size:16px; font-weight:700; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px; }
+    .footer-section h3 { color:#c9738b; font-size:16px; font-weight:700; margin:0 0 16px 0; text-transform:uppercase; letter-spacing:0.5px; }
     .footer-section p, .footer-section a { color:#555; font-size:13px; margin:10px 0; text-decoration:none; line-height:1.6; }
-    .footer-section a:hover { color:#E91E63; font-weight:600; }
+    .footer-section a:hover { color:#c9738b; font-weight:600; }
     .footer-logo { flex-shrink:0; }
     .footer-logo img { max-width:200px; height:auto; display:block; }
-    .footer-tagline { text-align:center; font-family:Dancing Script, cursive; color:#E91E63; font-size:16px; margin:28px 0 20px 0; font-style:italic; }
+    .footer-tagline { text-align:center; font-family:'Pinyon Script', cursive; color:#c9738b; font-size:16px; margin:28px 0 20px 0; font-style:italic; }
     .footer-socials { display:flex; gap:16px; justify-content:center; margin:20px 0; }
-    .footer-socials a { color:#E91E63; font-size:22px; text-decoration:none; transition:all 0.3s; padding:6px; }
-    .footer-socials a:hover { color:#fff; background:#E91E63; border-radius:50%; }
+    .footer-socials a { color:#c9738b; font-size:22px; text-decoration:none; transition:all 0.3s; padding:6px; }
+    .footer-socials a:hover { color:#fff; background:#c9738b; border-radius:50%; }
     .footer-bottom { background:#f5f5f5; padding:14px 24px; text-align:center; color:#777; font-size:11px; border-top:1px solid #eee; }
     @media (max-width:768px) { .footer-top { grid-template-columns:1fr; gap:24px; } .footer-info-grid { grid-template-columns:1fr; } .footer-section { text-align:center; } }
     @media (max-width:900px) { .footer-top { grid-template-columns:1fr; gap:24px; } }
   </style>
+  <link rel="stylesheet" href="tema-coquette.css">
 </head>
 <body style="margin:0; max-width:none;">
 
@@ -919,35 +924,36 @@
 
     <!-- Banner -->
     <div class="banner-img-container">
-      <img src="IMG_0618.JPG" alt="Detalles Barranquilla">
+      <img fetchpriority="high" decoding="async" src="IMG_0618.JPG" alt="Detalles Barranquilla">
       <div class="banner-text-overlay">
         <h1 class="w3-jumbo">Regala Momentos Especiales</h1>
         <p><a href="#catalogo" class="hero-cta">Ver Catálogo</a></p>
       </div>
     </div>
 
+    <div class="paper-panel">
     <!-- Productos Destacados -->
     <div class="w3-container w3-padding-16" id="destacados">
-      <h2 class="w3-center w3-text-pink" style="margin-top: 10px; margin-bottom: 5px;">✨ Destacados</h2>
+      <h2 class="w3-center w3-text-pink" style="margin-top: 10px; margin-bottom: 5px;">Destacados</h2>
       <p class="w3-center w3-text-grey w3-small" style="margin: 0 0 10px 0;">Desliza para ver más</p>
       <div class="destacados-container">
         <a href="desayunos.html" class="destacado-card">
-          <img src="Desayunos.jpg" alt="Desayuno Premium">
+          <img loading="lazy" decoding="async" src="Desayunos.jpg" alt="Desayuno Premium">
           <h4>Desayuno Premium</h4>
           <p>$85.000</p>
         </a>
         <a href="fresas.html" class="destacado-card">
-          <img src="Fresas.jpg" alt="Fresas Gourmet">
+          <img loading="lazy" decoding="async" src="Fresas.jpg" alt="Fresas Gourmet">
           <h4>Fresas Gourmet</h4>
           <p>$95.000</p>
         </a>
         <a href="floristeria.html" class="destacado-card">
-          <img src="Floristeria.jpg" alt="Ramo Exclusivo">
+          <img loading="lazy" decoding="async" src="Floristeria.jpg" alt="Ramo Exclusivo">
           <h4>Ramo Exclusivo</h4>
           <p>$120.000</p>
         </a>
         <a href="anchetas.html" class="destacado-card">
-          <img src="Anchetas.JPG" alt="Ancheta Deluxe">
+          <img loading="lazy" decoding="async" src="Anchetas.JPG" alt="Ancheta Deluxe">
           <h4>Ancheta Deluxe</h4>
           <p>$95.000</p>
         </a>
@@ -961,22 +967,22 @@
       
       <div class="catalogo-grid">
         <a href="desayunos.html" class="catalog-card">
-          <img src="Desayunos.jpg" alt="Desayunos Sorpresa">
+          <img loading="lazy" decoding="async" src="Desayunos.jpg" alt="Desayunos Sorpresa">
           <h3>Desayunos Sorpresa</h3>
           <p>Desde $75.000</p>
         </a>
         <a href="fresas.html" class="catalog-card">
-          <img src="Fresas.jpg" alt="Fresas con Chocolate">
+          <img loading="lazy" decoding="async" src="Fresas.jpg" alt="Fresas con Chocolate">
           <h3>Fresas con Chocolate</h3>
           <p>Desde $90.000</p>
         </a>
         <a href="floristeria.html" class="catalog-card">
-          <img src="Floristeria.jpg" alt="Floristería">
+          <img loading="lazy" decoding="async" src="Floristeria.jpg" alt="Floristería">
           <h3>Floristería</h3>
           <p>Desde $50.000</p>
         </a>
         <a href="anchetas.html" class="catalog-card">
-          <img src="Anchetas.JPG" alt="Anchetas y detalles">
+          <img loading="lazy" decoding="async" src="Anchetas.JPG" alt="Anchetas y detalles">
           <h3>Anchetas y Detalles</h3>
           <p>Desde $55.000</p>
         </a>
@@ -989,7 +995,7 @@
 
       <div class="mini-grid">
         <a href="floristeria.html" class="mini-card">
-          <img src="Floristeria.jpg" alt="Oferta floristeria">
+          <img loading="lazy" decoding="async" src="Floristeria.jpg" alt="Oferta floristeria">
           <div class="mini-body">
             <span class="mini-badge">Oferta</span>
             <h3 class="mini-title">Ramillete Solitario desde $40.000</h3>
@@ -998,7 +1004,7 @@
         </a>
 
         <a href="fresas.html" class="mini-card">
-          <img src="Fresas.jpg" alt="Oferta dear box">
+          <img loading="lazy" decoding="async" src="Fresas.jpg" alt="Oferta dear box">
           <div class="mini-body">
             <span class="mini-badge">Top pedido</span>
             <h3 class="mini-title">Dear Box con o sin vino</h3>
@@ -1007,7 +1013,7 @@
         </a>
 
         <a href="anchetas.html" class="mini-card">
-          <img src="Anchetas.JPG" alt="Oferta lovable combo">
+          <img loading="lazy" decoding="async" src="Anchetas.JPG" alt="Oferta lovable combo">
           <div class="mini-body">
             <span class="mini-badge">Personalizable</span>
             <h3 class="mini-title">Lovable Combo sin o con peluche</h3>
@@ -1131,20 +1137,22 @@
       </div>
     </div>
 
+    </div>
+
     <!-- Footer con diseño visual de referencia -->
     <footer class="footer-main" id="contacto">
       <div class="footer-content">
         <div class="footer-top">
           <!-- Logo (Izquierda) -->
           <div class="footer-logo">
-            <img src="logo-rebecca.jpg" alt="Logo Rebecca">
+            <img loading="lazy" decoding="async" src="logo-rebecca.jpg" alt="Logo Rebecca">
           </div>
 
           <!-- Información (Derecha en 2 columnas) -->
           <div class="footer-info-grid">
             <div class="footer-section">
               <h3>Contáctanos</h3>
-              <p><i class="fa fa-whatsapp" style="margin-right:6px; color:#E91E63;"></i> <strong>(+57) 319 5400473</strong></p>
+              <p><i class="fa fa-whatsapp" style="margin-right:6px; color:#c9738b;"></i> <strong>(+57) 319 5400473</strong></p>
               <p style="margin-top:12px; font-size:12px; color:#999;">📧 info@detallesbarranquilla.com</p>
             </div>
             <div class="footer-section">
@@ -1168,7 +1176,7 @@
     </footer>
 
     <!-- Footer Bottom -->
-    <div class="footer-bottom">Desayunos, Flores, Fresas y Detalles Barranquilla | Diseño de página Web por <a href="#" style="color:#E91E63; text-decoration:underline;">Dokui</a></div>
+    <div class="footer-bottom">Desayunos, Flores, Fresas y Detalles Barranquilla | Diseño de página Web por <a href="#" style="color:#c9738b; text-decoration:underline;">Dokui</a></div>
   </div>
 
   <!-- Bottom Navigation Bar - Solo en móvil -->
@@ -1262,6 +1270,7 @@
       {name: 'Combo Romántico', desc: 'Desayuno + rosas + nota personalizada'},
       {name: 'Combo Cumpleaños', desc: 'Desayuno + globos + sorpresa especial'},
       {name: 'Combo Empresarial', desc: 'Desayuno para 4 personas + café'},
+      {name: 'Desayuno Buzon de Amor', desc: 'Desayuno tipo buzon con opcion con globos para celebraciones especiales'},
       // Floristería
       {name: 'Ramo Flores Amarillas', desc: 'Ramo de flores amarillas variadas con decoracion clasica'},
       {name: 'Ramo Cisne Rosas', desc: 'Ramo de 12 rosas con envoltura cisne y decoracion premium'},
@@ -1285,7 +1294,6 @@
       // Anchetas
       {name: 'Caja de Suenos', desc: 'Detalle tipo ancheta con desayuno ligero y decoracion especial'},
       {name: 'Desayuno Aurora', desc: 'Bandeja dulce con frutas, waffle y opcion de globos'},
-      {name: 'Desayuno Buzon de Amor', desc: 'Desayuno premium con opcion de globos para fechas especiales'},
       {name: 'M de Amor', desc: 'Caja en forma de M con quesos, frutas y toque romantico'},
       {name: 'M de Devocion', desc: 'Caja de regalo con fresas decoradas y tema especial'},
       {name: 'Dear Box Adore', desc: 'Caja premium con rosas de liston y vino espumoso'},

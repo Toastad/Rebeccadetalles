@@ -1,6 +1,6 @@
 :root {
   --pink: #F7C5CC;
-  --pink-dark: #E91E63;
+  --pink-dark: #c9738b;
   --accent: #E8C547;
   --bg: #FAFAFA;
   --text-dark: #222;
@@ -23,14 +23,14 @@ body {
   font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background-color: #ffffff;
   background-image:
-    repeating-linear-gradient(125deg, rgba(233, 30, 99, 0.038) 0 1px, transparent 1px 54px),
-    repeating-linear-gradient(35deg, rgba(233, 30, 99, 0.032) 0 1px, transparent 1px 76px),
-    linear-gradient(160deg, rgba(233, 30, 99, 0.022) 0 1px, transparent 1px),
-    linear-gradient(20deg, rgba(233, 30, 99, 0.018) 0 1px, transparent 1px),
-    radial-gradient(circle at 18% 22%, rgba(233, 30, 99, 0.04) 0 72px, transparent 72px),
-    radial-gradient(circle at 82% 28%, rgba(233, 30, 99, 0.035) 0 58px, transparent 58px),
-    radial-gradient(circle at 26% 76%, rgba(233, 30, 99, 0.03) 0 64px, transparent 64px),
-    radial-gradient(circle at 74% 82%, rgba(233, 30, 99, 0.028) 0 52px, transparent 52px);
+    repeating-linear-gradient(125deg, rgba(201, 115, 139, 0.038) 0 1px, transparent 1px 54px),
+    repeating-linear-gradient(35deg, rgba(201, 115, 139, 0.032) 0 1px, transparent 1px 76px),
+    linear-gradient(160deg, rgba(201, 115, 139, 0.022) 0 1px, transparent 1px),
+    linear-gradient(20deg, rgba(201, 115, 139, 0.018) 0 1px, transparent 1px),
+    radial-gradient(circle at 18% 22%, rgba(201, 115, 139, 0.04) 0 72px, transparent 72px),
+    radial-gradient(circle at 82% 28%, rgba(201, 115, 139, 0.035) 0 58px, transparent 58px),
+    radial-gradient(circle at 26% 76%, rgba(201, 115, 139, 0.03) 0 64px, transparent 64px),
+    radial-gradient(circle at 74% 82%, rgba(201, 115, 139, 0.028) 0 52px, transparent 52px);
   background-size: 220px 220px, 280px 280px, 420px 420px, 520px 520px, auto, auto, auto, auto;
   background-attachment: scroll;
   color: var(--text-dark);
@@ -82,13 +82,13 @@ button:disabled, .btn:disabled {
 .btn-primary, button.w3-pink, .w3-button.w3-pink {
   background: var(--pink-dark) !important;
   color: white !important;
-  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+  box-shadow: 0 4px 12px rgba(201, 115, 139, 0.3);
   transition: var(--transition);
 }
 
 .btn-primary:hover, button.w3-pink:hover, .w3-button.w3-pink:hover {
-  background: #c2185b !important;
-  box-shadow: 0 8px 24px rgba(233, 30, 99, 0.4);
+  background: #b9677f !important;
+  box-shadow: 0 8px 24px rgba(201, 115, 139, 0.4);
   transform: translateY(-2px);
 }
 
@@ -133,7 +133,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--pink-dark);
-  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+  box-shadow: 0 0 0 3px rgba(201, 115, 139, 0.1);
 }
 
 input:hover,
@@ -150,7 +150,7 @@ a {
 }
 
 a:hover {
-  color: #c2185b;
+  color: #b9677f;
   text-decoration: underline;
 }
 
