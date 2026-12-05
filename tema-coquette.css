@@ -34,10 +34,11 @@
   /* Ondita salvia bajo los titulos */
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Cpath d='M1 4 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t8 0' fill='none' stroke='%23a7ad7f' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
 
-  /* Cuadrille del fondo */
-  --gingham:
-    repeating-linear-gradient(90deg, rgba(248, 196, 210, 0.38) 0 24px, transparent 24px 66px),
-    repeating-linear-gradient(0deg, rgba(248, 196, 210, 0.38) 0 24px, transparent 24px 66px);
+  
+  /* Rayas del fondo: franja rosa, linea fina, franja rosa */
+  --stripes: repeating-linear-gradient(90deg,
+    rgba(248, 196, 210, 0.42) 0 18px, transparent 18px 31px,
+    rgba(243, 179, 196, 0.55) 31px 33px, transparent 33px 46px);
   /* Cuadrille pequeno para la cinta del footer */
   --gingham-strip:
     repeating-linear-gradient(0deg, rgba(243, 179, 196, 0.38) 0 8px, transparent 8px 16px),
@@ -47,7 +48,7 @@
 /* ---------- Base ---------- */
 html body {
   background-color: #fff !important;
-  background-image: var(--bow-pattern), var(--gingham) !important;
+  background-image: var(--bow-pattern), var(--stripes) !important;
   background-size: 240px 240px, auto, auto !important;
   color: var(--ink);
   font-family: var(--sans);
@@ -972,4 +973,537 @@ button.w3-pink:hover::after, .w3-button.w3-pink:hover::after, #searchBtn:hover::
   border-radius: 50%;
   font-weight: 700;
   line-height: 1;
+}
+
+/* ==========================================================================
+   Presentaciones de promociones (portada)
+   Tres estilos distintos: promo destacada, polaroids y marcos festoneados.
+   ========================================================================== */
+:root {
+  --scallop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8A8.19 8.19 0 0 1 66.07 11.2A8.19 8.19 0 0 1 79.7 20.3A8.19 8.19 0 0 1 88.8 33.93A8.19 8.19 0 0 1 92 50A8.19 8.19 0 0 1 88.8 66.07A8.19 8.19 0 0 1 79.7 79.7A8.19 8.19 0 0 1 66.07 88.8A8.19 8.19 0 0 1 50 92A8.19 8.19 0 0 1 33.93 88.8A8.19 8.19 0 0 1 20.3 79.7A8.19 8.19 0 0 1 11.2 66.07A8.19 8.19 0 0 1 8 50A8.19 8.19 0 0 1 11.2 33.93A8.19 8.19 0 0 1 20.3 20.3A8.19 8.19 0 0 1 33.93 11.2A8.19 8.19 0 0 1 50 8Z'/%3E%3C/svg%3E");
+  --scallop-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffffff' d='M50 8A8.19 8.19 0 0 1 66.07 11.2A8.19 8.19 0 0 1 79.7 20.3A8.19 8.19 0 0 1 88.8 33.93A8.19 8.19 0 0 1 92 50A8.19 8.19 0 0 1 88.8 66.07A8.19 8.19 0 0 1 79.7 79.7A8.19 8.19 0 0 1 66.07 88.8A8.19 8.19 0 0 1 50 92A8.19 8.19 0 0 1 33.93 88.8A8.19 8.19 0 0 1 20.3 79.7A8.19 8.19 0 0 1 11.2 66.07A8.19 8.19 0 0 1 8 50A8.19 8.19 0 0 1 11.2 33.93A8.19 8.19 0 0 1 20.3 20.3A8.19 8.19 0 0 1 33.93 11.2A8.19 8.19 0 0 1 50 8Z'/%3E%3C/svg%3E");
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath fill='%23f8e4e2' d='M6 6 L40 3 L70 6 L100 2 L140 5 L170 2 L194 6 L190 13 L198 21 L191 29 L197 39 L188 46 L150 48 L110 45 L70 49 L36 46 L4 46 L9 37 L2 28 L8 19 L3 11 Z'/%3E%3C/svg%3E");
+  --sage-deep: #6f7652;
+}
+
+/* ---------- 1. Promo destacada ---------- */
+.promo-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 34px;
+  margin: 6px 4px 18px;
+  padding: 38px 44px 34px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 88% 14%, rgba(243, 179, 196, 0.35), transparent 38%),
+    radial-gradient(circle at 4% 96%, rgba(167, 173, 127, 0.18), transparent 34%),
+    linear-gradient(160deg, #fff6f8 0%, #fffdf9 55%, #fbf3ec 100%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+/* cinta de cuadrille abajo, como el pie del volante */
+.promo-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 10px;
+  background: var(--gingham-strip), #fff;
+  border-top: 1px solid var(--line);
+}
+.promo-kicker {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  background: #fff;
+  border: 1px dashed var(--rose);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.promo-hero__title {
+  margin: 14px 0 0 !important;
+  line-height: 0.95 !important;
+}
+.promo-hero__title span {
+  display: block;
+  font-family: var(--serif) !important;
+  font-weight: 600 !important;
+  font-size: clamp(54px, 6vw, 84px);
+  color: var(--sage-deep) !important;
+  letter-spacing: -1px;
+}
+.promo-hero__title em {
+  display: block;
+  font-family: var(--display) !important;
+  font-style: normal;
+  font-size: clamp(66px, 7.4vw, 104px);
+  color: var(--title);
+  margin: -6px 0 0 34px;
+  line-height: 1.05;
+}
+.promo-hero__tagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 330px;
+  margin: 8px 0 12px !important;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--sage-deep);
+}
+.promo-hero__tagline::before,
+.promo-hero__tagline::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.promo-hero__tagline span::after { content: " ♥"; color: var(--rose); font-size: 14px; }
+.promo-hero__desc {
+  max-width: 400px;
+  margin: 0 0 18px !important;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.promo-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+a.promo-cta {
+  background: var(--sage-deep) !important;
+  border-color: var(--sage-deep) !important;
+  color: #fff !important;
+  padding: 13px 26px !important;
+}
+a.promo-cta::before { background: var(--title) !important; }
+a.promo-cta .fa { margin-right: 6px; }
+
+/* sello festoneado tipo "20% OFF" */
+.promo-seal {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 8px 14px rgba(185, 103, 127, 0.3));
+}
+.promo-seal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rose);
+  -webkit-mask: var(--scallop) center / contain no-repeat;
+  mask: var(--scallop) center / contain no-repeat;
+  z-index: -1;
+}
+.promo-seal::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+}
+.promo-seal small { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+.promo-seal strong { font-family: var(--serif); font-size: 24px; font-weight: 600; margin: 2px 0; }
+@media (hover: hover) {
+  .promo-seal { transition: transform 0.5s var(--ease); }
+  .promo-hero:hover .promo-seal { transform: rotate(4deg) scale(1.06); }
+}
+
+.promo-perks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 24px 0 6px;
+  padding: 0;
+}
+.promo-perks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+.promo-perks li:last-child { border-right: 0; }
+.promo-perks .fa {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--rose-deep);
+  font-size: 13px;
+}
+
+/* foto en arco con lazo arriba */
+.promo-hero__media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 380px);
+  aspect-ratio: 4 / 5;
+  margin-top: 26px;
+  border-radius: 999px 999px 26px 26px;
+  border: 8px solid #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 22px 44px rgba(185, 103, 127, 0.22);
+  background: var(--pink-soft);
+}
+.promo-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+  transition: transform 0.8s var(--ease);
+}
+.promo-hero__media::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 82px;
+  height: 64px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: var(--bow) center / contain no-repeat;
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px rgba(185, 103, 127, 0.2));
+}
+/* aro decorativo detras del arco */
+.promo-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: -22px -22px 30px 30px;
+  border: 1.5px solid var(--pink-hot);
+  border-radius: 999px 999px 30px 30px;
+  z-index: -1;
+}
+.promo-sparkle {
+  position: absolute;
+  color: var(--rose);
+  font-size: 22px;
+  z-index: 2;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.promo-sparkle--a { top: 18%; left: -26px; }
+.promo-sparkle--b { bottom: 14%; right: -24px; color: var(--sage); font-size: 26px; animation-delay: 1.3s; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+}
+@media (hover: hover) {
+  .promo-hero__media:hover img { transform: scale(1.04); }
+}
+
+/* ---------- 2. Polaroids ---------- */
+.polaroid-section { padding-top: 26px !important; padding-bottom: 10px !important; }
+.polaroid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  max-width: 900px;
+  margin: 34px auto 52px;
+}
+.polaroid {
+  position: relative;
+  justify-self: center;
+  display: block;
+  width: min(100%, 330px);
+  padding: 14px 14px 50px;
+  background: #f7f4ef;
+  border: 1px solid #e9e3da;
+  box-shadow: 0 16px 30px rgba(94, 60, 70, 0.14);
+  transform: rotate(-2.5deg);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.polaroid-row--reverse .polaroid { order: 2; transform: rotate(2.5deg); }
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+/* cinta washi */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 116px;
+  height: 32px;
+  transform: translateX(-50%) rotate(-3deg);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.3px, transparent 1.8px) 0 0 / 9px 9px,
+    rgba(243, 179, 196, 0.72);
+  clip-path: polygon(3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%, 3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%);
+  z-index: 2;
+}
+.polaroid-row--reverse .polaroid::before {
+  transform: translateX(-50%) rotate(4deg);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.3px, transparent 1.8px) 0 0 / 9px 9px,
+    rgba(214, 205, 160, 0.78);
+}
+.polaroid__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 10px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+@media (hover: hover) {
+  .polaroid:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.02);
+    box-shadow: 0 26px 40px rgba(94, 60, 70, 0.18);
+  }
+}
+.polaroid-info { text-align: center; }
+.polaroid-info .brush-label {
+  display: inline-block;
+  margin: 0 0 18px !important;
+  padding: 8px 40px 12px;
+  background: var(--brush) center / 100% 100% no-repeat;
+  font-family: var(--display) !important;
+  font-weight: 400 !important;
+  font-size: 40px;
+  line-height: 1.1;
+  color: #7a4f43 !important;
+}
+.polaroid-info h4 {
+  margin: 0 0 4px !important;
+  font-family: var(--serif) !important;
+  font-weight: 600 !important;
+  font-size: 18px;
+  color: var(--ink) !important;
+}
+.polaroid-info p {
+  margin: 0 auto 14px !important;
+  max-width: 300px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.polaroid-info p:first-of-type {
+  padding-bottom: 14px;
+  border-bottom: 2px dotted #e3d4d0;
+}
+a.price-pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 11px 38px;
+  border-radius: 12px;
+  background: #a9ae8c;
+  color: #fff !important;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 16px rgba(111, 118, 82, 0.22);
+  transition: transform 0.3s var(--ease), background 0.3s ease;
+}
+a.price-pill--gold { background: #b6a57a; }
+a.price-pill:hover { transform: translateY(-3px); background: var(--sage-deep); color: #fff !important; }
+
+/* ---------- 3. Marcos festoneados (ofertas) ---------- */
+.scallop-list {
+  display: grid;
+  gap: 26px;
+  max-width: 860px;
+  margin: 26px auto 10px;
+  padding: 30px 26px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.5), transparent 30%),
+    linear-gradient(180deg, #fbdbe4, #f8cfdb);
+}
+a.scallop-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.scallop-row--reverse { flex-direction: row-reverse; }
+.scallop-img {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 200px;
+  width: 200px;
+  height: 200px;
+  padding: 8px;
+  background: var(--scallop-white) center / contain no-repeat;
+  filter: drop-shadow(0 10px 16px rgba(185, 103, 127, 0.22));
+  transition: transform 0.6s var(--ease);
+}
+.scallop-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask: var(--scallop) center / contain no-repeat;
+  mask: var(--scallop) center / contain no-repeat;
+}
+.scallop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  margin-left: -60px;
+  padding: 22px 26px 22px 84px;
+  background: rgba(255, 253, 249, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+  box-shadow: 0 10px 24px rgba(185, 103, 127, 0.12);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.scallop-row--reverse .scallop-info {
+  margin: 0 -60px 0 0;
+  padding: 22px 84px 22px 26px;
+}
+.scallop-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.scallop-text { font-size: 14px; color: var(--ink-soft); line-height: 1.5; max-width: 380px; }
+.price-chip {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: #f8d0dc;
+  color: var(--rose-deep);
+  font-weight: 700;
+  font-size: 14px;
+}
+.scallop-note { font-size: 13px; font-style: italic; color: var(--ink-soft); font-family: var(--serif); font-size: 15px; }
+@media (hover: hover) {
+  a.scallop-row:hover .scallop-img { transform: rotate(-8deg) scale(1.05); }
+  a.scallop-row--reverse:hover .scallop-img { transform: rotate(8deg) scale(1.05); }
+  a.scallop-row:hover .scallop-info { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(185, 103, 127, 0.18); }
+  a.scallop-row:hover .scallop-title { color: var(--title); }
+}
+
+/* ---------- Movil y tablet ---------- */
+@media (max-width: 900px) {
+  .promo-hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 52px 22px 30px;
+    text-align: center;
+  }
+  .promo-hero__media { order: -1; width: min(78%, 300px); margin-top: 8px; }
+  .promo-hero__media::after { inset: -14px -14px 24px 24px; }
+  .promo-hero__title em { margin-left: 0; }
+  .promo-hero__tagline, .promo-hero__desc { margin-left: auto !important; margin-right: auto !important; }
+  .promo-hero__actions, .promo-perks { justify-content: center; }
+  .promo-seal { width: 104px; height: 104px; }
+  .promo-perks li { padding-right: 0; border-right: 0; }
+
+  .polaroid-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 30px auto 40px;
+  }
+  .polaroid-row--reverse .polaroid { order: 0; }
+  .polaroid { width: min(84%, 300px); }
+
+  .scallop-list { padding: 22px 14px; gap: 34px; }
+  a.scallop-row, .scallop-row--reverse { flex-direction: column; }
+  .scallop-img { flex-basis: auto; width: 170px; height: 170px; }
+  .scallop-info,
+  .scallop-row--reverse .scallop-info {
+    margin: -48px 0 0;
+    padding: 58px 18px 20px;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-sparkle { animation: none; }
+  .polaroid, .scallop-img, .scallop-info, .promo-seal { transition: none !important; }
+}
+
+/* ---------- Banner en movil: titulo en tarjeta marfil legible ---------- */
+@media (max-width: 900px) {
+  .banner-img-container {
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 6px;
+    background: transparent !important;
+  }
+  .banner-img-container img {
+    display: block;
+    height: 300px !important;
+  }
+  .banner-img-container::after { display: none !important; }
+  .banner-text-overlay {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: calc(100% - 32px) !important;
+    max-width: 440px !important;
+    margin: -64px auto 0 !important;
+    padding: 30px 22px 18px;
+    text-align: center;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 14px 30px rgba(185, 103, 127, 0.18);
+    z-index: 3;
+  }
+  .banner-text-overlay::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 52px;
+    height: 40px;
+    transform: translateX(-50%);
+    background: var(--bow) center / contain no-repeat;
+  }
+  .banner-text-overlay h1 {
+    font-size: 42px !important;
+    color: var(--title) !important;
+    text-shadow: none !important;
+    font-weight: 400 !important;
+    margin: 0 !important;
+    padding-bottom: 12px;
+    background: var(--wave) center bottom / 110px 8px no-repeat;
+  }
+  .banner-text-overlay p { text-shadow: none !important; margin: 12px 0 0 !important; }
+}
+@media (max-width: 480px) {
+  .banner-img-container img { height: 240px !important; }
+  .banner-text-overlay h1 { font-size: 38px !important; }
 }

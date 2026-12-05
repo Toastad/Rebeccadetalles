@@ -932,6 +932,70 @@
     </div>
 
     <div class="paper-panel">
+    <!-- Promocion destacada -->
+    <section class="promo-hero" id="promociones" aria-label="Promoción de la semana">
+      <div class="promo-hero__text">
+        <span class="promo-kicker">Promoción de la semana</span>
+        <h2 class="promo-hero__title"><span>Ramo</span><em>Cisne</em></h2>
+        <p class="promo-hero__tagline"><span>Hecho con amor</span></p>
+        <p class="promo-hero__desc">12 a 15 rosas con astromelias, envoltura cisne y moño. Elige el tono que más le guste.</p>
+        <div class="promo-hero__actions">
+          <a href="producto.html?origen=floristeria&id=203" class="hero-cta promo-cta"><i class="fa fa-shopping-bag"></i> Pedir ahora</a>
+          <div class="promo-seal" aria-label="Desde $90.000">
+            <small>Desde</small>
+            <strong>$90.000</strong>
+            <small>con tarjeta</small>
+          </div>
+        </div>
+        <ul class="promo-perks">
+          <li><i class="fa fa-leaf"></i>Flores frescas</li>
+          <li><i class="fa fa-gift"></i>Para toda ocasión</li>
+          <li><i class="fa fa-heart"></i>Hecho a mano</li>
+        </ul>
+      </div>
+      <a href="producto.html?origen=floristeria&id=203" class="promo-hero__media" aria-label="Ver Ramo Cisne">
+        <img loading="lazy" decoding="async" src="img/floristeria/Ramo Cisne/Envoltura rosada flores rosadas.jpg" alt="Ramo Cisne con envoltura rosada">
+        <span class="promo-sparkle promo-sparkle--a">✦</span>
+        <span class="promo-sparkle promo-sparkle--b">✿</span>
+      </a>
+    </section>
+
+    <!-- Favoritos en polaroid -->
+    <section class="w3-container polaroid-section" id="favoritos">
+      <h2 class="w3-center w3-text-pink">Favoritos de la Casa</h2>
+      <p class="w3-center w3-text-grey" style="margin-top:0;">Los detalles que más nos piden</p>
+
+      <article class="polaroid-row">
+        <a href="producto.html?origen=desayunos&id=1" class="polaroid" aria-label="Ver Desayuno Rebecca Deluxe">
+          <img loading="lazy" decoding="async" src="img/rebecca-deluxe-1.jpg" alt="Desayuno Rebecca Deluxe">
+          <span class="polaroid__caption">con globos y tarjeta</span>
+        </a>
+        <div class="polaroid-info">
+          <h3 class="brush-label">Rebecca Deluxe</h3>
+          <h4>Descripción</h4>
+          <p>Waffles en forma de corazón, parfait, fresas, sandwich y bouquet de globos.</p>
+          <h4>Ideal para</h4>
+          <p>Cumpleaños y aniversarios</p>
+          <a href="producto.html?origen=desayunos&id=1" class="price-pill">$230.000</a>
+        </div>
+      </article>
+
+      <article class="polaroid-row polaroid-row--reverse">
+        <a href="producto.html?origen=fresas&id=310" class="polaroid" aria-label="Ver Love Box">
+          <img loading="lazy" decoding="async" src="IMG_0612.JPG" alt="Love Box con rosas y fresas">
+          <span class="polaroid__caption">caja rosada, blanca o roja</span>
+        </a>
+        <div class="polaroid-info">
+          <h3 class="brush-label">Love Box</h3>
+          <h4>Descripción</h4>
+          <p>Ramo de 12 rosas con 6 fresas u Oreos cubiertas de chocolate, en caja decorada.</p>
+          <h4>Ideal para</h4>
+          <p>Sorprender en San Valentín o un "porque sí"</p>
+          <a href="producto.html?origen=fresas&id=310" class="price-pill price-pill--gold">$155.000</a>
+        </div>
+      </article>
+    </section>
+
     <!-- Productos Destacados -->
     <div class="w3-container w3-padding-16" id="destacados">
       <h2 class="w3-center w3-text-pink" style="margin-top: 10px; margin-bottom: 5px;">Destacados</h2>
@@ -993,32 +1057,38 @@
       <h2 class="w3-center w3-text-pink" style="margin-bottom:6px;">Ofertas y Especiales</h2>
       <p class="w3-center w3-text-grey" style="margin:0;">Opciones rápidas para pedir hoy</p>
 
-      <div class="mini-grid">
-        <a href="floristeria.html" class="mini-card">
-          <img loading="lazy" decoding="async" src="Floristeria.jpg" alt="Oferta floristeria">
-          <div class="mini-body">
+      <div class="scallop-list">
+        <a href="producto.html?origen=floristeria&id=207" class="scallop-row">
+          <span class="scallop-img"><img loading="lazy" decoding="async" src="Floristeria.jpg" alt="Ramillete Solitario"></span>
+          <span class="scallop-info">
             <span class="mini-badge">Oferta</span>
-            <h3 class="mini-title">Ramillete Solitario desde $40.000</h3>
-            <p class="mini-sub">Versión con fresas disponible por $80.000.</p>
-          </div>
+            <span class="scallop-title">Ramillete Solitario</span>
+            <span class="scallop-text">Un detalle rápido y bonito con lazo y tarjeta. Versión con fresas por $80.000.</span>
+            <span class="price-chip">Desde $40.000</span>
+            <span class="scallop-note">Opcional: añade un globo con mensaje.</span>
+          </span>
         </a>
 
-        <a href="fresas.html" class="mini-card">
-          <img loading="lazy" decoding="async" src="Fresas.jpg" alt="Oferta dear box">
-          <div class="mini-body">
+        <a href="producto.html?origen=fresas&id=304" class="scallop-row scallop-row--reverse">
+          <span class="scallop-img"><img loading="lazy" decoding="async" src="Fresas.jpg" alt="Dear Box"></span>
+          <span class="scallop-info">
             <span class="mini-badge">Top pedido</span>
-            <h3 class="mini-title">Dear Box con o sin vino</h3>
-            <p class="mini-sub">Con vino $95.000 o sin vino $75.000.</p>
-          </div>
+            <span class="scallop-title">Dear Box</span>
+            <span class="scallop-text">Rosas eternas, fresas decoradas y vino espumoso en caja con moño.</span>
+            <span class="price-chip">$75.000 · con vino $95.000</span>
+            <span class="scallop-note">Colores: rosado o rojo.</span>
+          </span>
         </a>
 
-        <a href="anchetas.html" class="mini-card">
-          <img loading="lazy" decoding="async" src="Anchetas.JPG" alt="Oferta lovable combo">
-          <div class="mini-body">
+        <a href="producto.html?origen=anchetas&id=108" class="scallop-row">
+          <span class="scallop-img"><img loading="lazy" decoding="async" src="Anchetas.JPG" alt="Lovable Combo"></span>
+          <span class="scallop-info">
             <span class="mini-badge">Personalizable</span>
-            <h3 class="mini-title">Lovable Combo sin o con peluche</h3>
-            <p class="mini-sub">Base $110.000, elige tamaño de peluche.</p>
-          </div>
+            <span class="scallop-title">Lovable Combo</span>
+            <span class="scallop-text">Flores amarillas, 8 fresas decoradas y bebida. Súmale un peluche de 40 cm a 1 metro.</span>
+            <span class="price-chip">Desde $110.000</span>
+            <span class="scallop-note">Opcional: peluche desde $210.000 el combo.</span>
+          </span>
         </a>
       </div>
 
