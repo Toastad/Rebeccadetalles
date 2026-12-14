@@ -702,6 +702,7 @@
       color: var(--rose-deep);
     }
     .v-foot a { color: inherit; text-decoration: none; }
+    .v-foot .v-terms { display: inline-block; margin-top: 8px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-decoration: underline; text-underline-offset: 3px; }
 
     /* WhatsApp flotante (en esta pagina tambien en movil) */
     .v-wa {
@@ -831,7 +832,7 @@
           <span class="v-hint"><i class="fa fa-hand-pointer-o"></i> Toca una talla para pedirla</span>
         </div>
         <div class="v-sizes">
-          <a class="v-size v-size--s" target="_blank" rel="noopener" data-wa="Hola, quiero el ramo de lirios talla S (2 lirios) de $95.000" href="#">
+          <a class="v-size v-size--s" target="_blank" rel="noopener" data-pedido data-wa="Hola, quiero el ramo de lirios talla S (2 lirios) de $95.000" href="#">
             <span class="v-size__stage">
               <span class="v-size__count">2 lirios</span>
               <img src="img/lirios/lirio-s.webp" width="537" height="560" alt="Ramo de 2 lirios, talla S">
@@ -839,7 +840,7 @@
             <span class="v-size__name">TALLA S</span>
             <span class="v-size__price">$95.000</span>
           </a>
-          <a class="v-size v-size--m" target="_blank" rel="noopener" data-wa="Hola, quiero el ramo de lirios talla M (4 lirios) de $125.000" href="#">
+          <a class="v-size v-size--m" target="_blank" rel="noopener" data-pedido data-wa="Hola, quiero el ramo de lirios talla M (4 lirios) de $125.000" href="#">
             <span class="v-size__stage">
               <span class="v-size__count">4 lirios</span>
               <img src="img/lirios/lirio-m.webp" width="517" height="560" alt="Ramo de 4 lirios, talla M">
@@ -847,7 +848,7 @@
             <span class="v-size__name">TALLA M</span>
             <span class="v-size__price">$125.000</span>
           </a>
-          <a class="v-size v-size--l" target="_blank" rel="noopener" data-wa="Hola, quiero el ramo de lirios talla L (6 lirios) con 20% OFF: $155.000" href="#">
+          <a class="v-size v-size--l" target="_blank" rel="noopener" data-pedido data-wa="Hola, quiero el ramo de lirios talla L (6 lirios) con 20% OFF: $155.000" href="#">
             <span class="v-burst" data-burst><b>20%</b><small>OFF</small></span>
             <span class="v-size__stage">
               <span class="v-size__count">6 lirios</span>
@@ -915,10 +916,11 @@
     </section>
   </main>
 
-  <footer class="v-foot">♥ <a href="Catalogo.html">Rebecca Detalles</a> · Barranquilla ♥</footer>
+  <footer class="v-foot">♥ <a href="Catalogo.html">Rebecca Detalles</a> · Barranquilla ♥<br><a class="v-terms" href="terminos.html">Términos y condiciones</a></footer>
 
-  <a class="v-wa" target="_blank" rel="noopener" data-wa="Hola, vi la vitrina y quiero hacer un pedido" href="#" aria-label="Pedir por WhatsApp"><i class="fa fa-whatsapp"></i></a>
+  <a class="v-wa" target="_blank" rel="noopener" data-pedido data-wa="Hola, vi la vitrina y quiero hacer un pedido" href="#" aria-label="Pedir por WhatsApp"><i class="fa fa-whatsapp"></i></a>
 
+  <script src="terminos.js"></script>
   <script>
     /* ------------------------------------------------------------------
        Productos de la vitrina. Para cambiar la muestra, edita esta lista.
@@ -1034,7 +1036,7 @@
           <div class="v-card__price">${p.desde ? '<small>Desde</small>' : ''}${p.precio}</div>
           <div class="v-card__btns">
             <a class="v-btn-sm v-btn-sm--ghost" href="${href}" ${p.ancla ? 'data-anchor="' + p.ancla + '"' : ''}>Ver</a>
-            <a class="v-btn-sm v-btn-sm--wa" href="${waLink(msg)}" target="_blank" rel="noopener" data-track><i class="fa fa-whatsapp"></i> Pedir</a>
+            <a class="v-btn-sm v-btn-sm--wa" href="${waLink(msg)}" target="_blank" rel="noopener" data-track data-pedido><i class="fa fa-whatsapp"></i> Pedir</a>
           </div>
         </div>
       </article>`;

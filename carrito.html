@@ -61,6 +61,28 @@
     }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px; }
     .summary-total { font-size: 20px; font-weight: bold; color: #c9738b; border-top: 2px solid #ddd; padding-top: 12px; }
+    /* Aceptacion de terminos antes de enviar el pedido */
+    .terms-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 1.5px dashed var(--pink-hot, #f3b3c4);
+      border-radius: 14px;
+      background: #fff8fa;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink, #5e3c46);
+      cursor: pointer;
+      text-align: left;
+    }
+    .terms-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--rose, #d98199); cursor: pointer; }
+    .terms-check a { color: var(--rose-deep, #b9677f); text-decoration: underline; text-underline-offset: 3px; }
+    .terms-check.is-shake { animation: tc-shake .4s ease; }
+    @keyframes tc-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    .cart-summary.needs-terms .checkout-btn { opacity: 0.55; }
     .checkout-btn {
       background: #c9738b;
       color: white;
@@ -437,7 +459,7 @@
       });
 
       html += `</div>
-        <div class="cart-summary">
+        <div class="cart-summary${termsAccepted ? '' : ' needs-terms'}">
           <div class="summary-row">
             <span>Subtotal:</span>
             <span>$${formatCOP(total)}</span>
@@ -449,6 +471,10 @@
           <div class="summary-row summary-total">
             <span>$${formatCOP(total)}</span>
           </div>
+          <label class="terms-check" id="termsCheck">
+            <input type="checkbox" id="acceptTerms" ${termsAccepted ? 'checked' : ''} onchange="setTermsAccepted(this.checked)">
+            <span>He leído y acepto los <a href="terminos.html" data-ver-terminos="acceptTerms">términos y condiciones</a></span>
+          </label>
           <button class="checkout-btn" onclick="checkoutWhatsApp()">Confirmar y Enviar por WhatsApp</button>
           <button class="clear-cart-btn" onclick="clearCart()">Limpiar carrito</button>
           <a href="Catalogo.html" class="continue-btn" style="text-align:center; display:block; margin-top:12px; background: #999;">Continuar Comprando</a>
@@ -487,11 +513,39 @@
       updateBottomNavCart();
     }
 
+    // El pedido solo sale si se aceptan los terminos (se recuerda mientras
+    // se edita el carrito, pero no entre visitas)
+    let termsAccepted = false;
+    function setTermsAccepted(value) {
+      termsAccepted = !!value;
+      const summary = document.querySelector('.cart-summary');
+      if (summary) summary.classList.toggle('needs-terms', !termsAccepted);
+    }
+
     function checkoutWhatsApp() {
       const cart = JSON.parse(localStorage.getItem('detallesCart')) || [];
 
       if (cart.length === 0) {
         showToast('Tu carrito esta vacio. Agrega productos antes de continuar.');
+        return;
+      }
+
+      if (!termsAccepted) {
+        const label = document.getElementById('termsCheck');
+        if (label) { label.classList.remove('is-shake'); void label.offsetWidth; label.classList.add('is-shake'); }
+        if (window.Terminos) {
+          Terminos.abrir({
+            boton: 'Aceptar y enviar pedido',
+            onAccept: () => {
+              const box = document.getElementById('acceptTerms');
+              if (box) box.checked = true;
+              setTermsAccepted(true);
+              checkoutWhatsApp();
+            }
+          });
+        } else {
+          showToast('Debes aceptar los términos y condiciones para enviar tu pedido.');
+        }
         return;
       }
 
@@ -516,7 +570,9 @@
         'Total estimado del pedido:',
         `- $${formatCOP(total)}`,
         '',
-        'Quedo atento(a) para confirmar disponibilidad y domicilio.'
+        'Quedo atento(a) para confirmar disponibilidad y domicilio.',
+        '',
+        window.Terminos ? Terminos.sello : 'Leí y acepto los términos y condiciones de Rebecca Detalles.'
       ].join('\n');
 
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -587,6 +643,7 @@
     };
   </script>
   <script src="ui-animations.js"></script>
+  <script src="terminos.js"></script>
 </body>
 </html>
 

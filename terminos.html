@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Términos y condiciones · Rebecca Detalles</title>
+  <meta name="description" content="Términos y condiciones de los pedidos de Rebecca Detalles en Barranquilla: pago, entregas por rutas, reclamos y flores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="tema-coquette.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .t-top {
+      position: relative;
+      background: var(--paper);
+      box-shadow: 0 2px 0 var(--pink), 0 6px 16px rgba(205, 120, 145, 0.08);
+    }
+    .t-top::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -10px;
+      height: 10px;
+      background: radial-gradient(circle at 10px 0, var(--pink) 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
+    }
+    .t-top div {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      width: min(820px, calc(100% - 28px));
+      height: 62px;
+      margin: 0 auto;
+    }
+    .t-back {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--pink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--rose-deep);
+      font: 600 13px var(--sans);
+      text-decoration: none;
+    }
+    .t-back:hover { background: var(--pink-soft); color: var(--rose-deep); }
+    .t-brand { font-family: var(--display); font-size: 32px; color: var(--rose); text-decoration: none; white-space: nowrap; }
+    .t-brand::after { content: " \2665"; font-size: 0.45em; vertical-align: super; color: var(--pink-hot); }
+
+    .t-panel {
+      width: min(820px, calc(100% - 24px));
+      margin: 30px auto 40px;
+      padding: 34px 40px 36px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(185, 103, 127, 0.10);
+    }
+    .t-kicker {
+      display: block;
+      text-align: center;
+      font: 700 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+    h1 {
+      margin: 6px 0 0;
+      text-align: center;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(44px, 7vw, 66px);
+      line-height: 1.2;
+      color: var(--title);
+    }
+    .t-intro {
+      max-width: 520px;
+      margin: 6px auto 8px;
+      padding-top: 16px;
+      text-align: center;
+      background: var(--wave) center top / 120px 8px no-repeat;
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--ink-soft);
+    }
+    .tc-group {
+      margin-top: 22px;
+      padding: 18px 22px 10px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+    }
+    .tc-group h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tc-group ol { margin: 0; padding-left: 28px; }
+    .tc-group li { margin: 0 0 10px; padding-left: 4px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+    .tc-group li::marker { font-weight: 700; color: var(--rose); }
+    .t-note {
+      margin: 24px 0 0;
+      padding: 14px 18px;
+      border: 1.5px dashed var(--pink-hot);
+      border-radius: 16px;
+      background: #fff8fa;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .t-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+    .t-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border: 2px solid var(--rose);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--rose-deep);
+      font: 700 13px var(--sans);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .t-btn:hover { background: var(--rose); color: #fff; }
+    @media (max-width: 600px) {
+      .t-brand { font-size: 27px; }
+      .t-back span { display: none; }
+      .t-back { width: 42px; height: 42px; padding: 0; justify-content: center; }
+      .t-panel { width: calc(100% - 16px); margin-top: 22px; padding: 26px 14px 28px; border-radius: 22px; }
+      .tc-group { padding: 16px 14px 8px; }
+      .tc-group li { font-size: 14px; }
+      .t-btn { font-size: 12px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="t-top">
+    <div>
+      <a href="Catalogo.html" class="t-back" aria-label="Volver al catálogo"><i class="fa fa-angle-left"></i><span>Catálogo</span></a>
+      <a href="Catalogo.html" class="t-brand">Rebecca Detalles</a>
+      <span></span>
+    </div>
+  </header>
+
+  <main class="t-panel">
+    <span class="t-kicker">Antes de tu pedido</span>
+    <h1>Términos y condiciones</h1>
+    <p class="t-intro">Para que tu detalle llegue como lo imaginas, ten en cuenta lo siguiente.</p>
+    <div id="lista"></div>
+    <p class="t-note"><strong>Importante:</strong> para hacer un pedido en la página debes aceptar estos términos. Al pedir por WhatsApp desde la página, tu mensaje incluye que los aceptaste.</p>
+    <div class="t-btns">
+      <a class="t-btn" href="vitrina.html"><i class="fa fa-star"></i> Ver la vitrina</a>
+      <a class="t-btn" href="Catalogo.html"><i class="fa fa-th-large"></i> Ir al catálogo</a>
+    </div>
+  </main>
+
+  <script src="terminos.js"></script>
+  <script>document.getElementById('lista').innerHTML = Terminos.listaHtml();</script>
+</body>
+</html>
