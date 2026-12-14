@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrina · Rebecca Detalles</title>
+  <meta name="description" content="Una muestra de Rebecca Detalles en Barranquilla: ramos, desayunos sorpresa y cajas con fresas, con las ofertas de la semana. Pide por WhatsApp." />
+  <meta property="og:title" content="Vitrina · Rebecca Detalles" />
+  <meta property="og:description" content="Lo que tenemos hoy y las ofertas de la semana, en una sola página." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="IMG_0618.JPG" />
+  <meta property="og:locale" content="es_CO" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="tema-coquette.css">
+
+  <style>
+    /* ======================================================================
+       Vitrina: pagina corta con una muestra de productos, ofertas y buscador.
+       Usa las variables y el fondo de tema-coquette.css; todo lo propio
+       lleva el prefijo "v-".
+       ====================================================================== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .v-wrap { width: min(1120px, calc(100% - 28px)); margin: 0 auto; }
+
+    /* ---------- Barra superior ---------- */
+    .v-top {
+      position: relative;
+      z-index: 6;
+      background: var(--paper);
+      box-shadow: 0 2px 0 var(--pink), 0 6px 16px rgba(205, 120, 145, 0.08);
+    }
+    .v-top::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -10px;
+      height: 10px;
+      background: radial-gradient(circle at 10px 0, var(--pink) 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
+      pointer-events: none;
+    }
+    .v-top .v-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 64px;
+    }
+    .v-back {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--pink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--rose-deep);
+      font: 600 13px var(--sans);
+      text-decoration: none;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .v-back:hover { background: var(--pink-soft); border-color: var(--pink-hot); color: var(--rose-deep); }
+    .v-brand {
+      font-family: var(--display);
+      font-size: 34px;
+      line-height: 1;
+      color: var(--rose);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .v-brand::after { content: " \2665"; font-size: 0.45em; vertical-align: super; color: var(--pink-hot); }
+    .v-brand:hover { color: var(--rose-deep); }
+    .v-cart {
+      justify-self: end;
+      position: relative;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--pink);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--rose);
+      font-size: 17px;
+      text-decoration: none;
+    }
+    .v-cart:hover { background: var(--pink-soft); color: var(--rose-deep); }
+    .v-cart b {
+      position: absolute;
+      top: -5px; right: -5px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font: 700 11px/20px var(--sans);
+      text-align: center;
+      display: none;
+    }
+
+    /* ---------- Panel marfil ---------- */
+    .v-panel {
+      position: relative;
+      width: min(1160px, calc(100% - 24px));
+      margin: 30px auto 40px;
+      padding: 0 26px 34px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(185, 103, 127, 0.10);
+    }
+
+    /* ---------- Encabezado ---------- */
+    .v-intro { text-align: center; padding: 34px 10px 6px; }
+    .v-kicker {
+      display: inline-block;
+      padding: 7px 18px;
+      border: 1.5px dashed var(--pink-hot);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--rose-deep);
+      font: 700 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .v-title {
+      margin: 10px 0 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(52px, 8vw, 86px);
+      line-height: 1.15;
+      color: var(--title);
+    }
+    .v-title::before, .v-title::after {
+      content: "";
+      display: inline-block;
+      width: 34px;
+      height: 27px;
+      margin: 0 14px 14px;
+      background: var(--bow) center / contain no-repeat;
+      vertical-align: middle;
+      transform: rotate(-12deg);
+    }
+    .v-title::after { transform: rotate(12deg); }
+    .v-sub {
+      max-width: 560px;
+      margin: 4px auto 0;
+      padding-top: 16px;
+      background: var(--wave) center top / 120px 8px no-repeat;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Buscador y categorias (se queda pegado arriba) ---------- */
+    .v-tools {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin: 18px -26px 0;
+      padding: 12px 26px 10px;
+      background: rgba(255, 253, 249, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: box-shadow 0.3s ease;
+    }
+    .v-tools.is-stuck { box-shadow: 0 1px 0 var(--line), 0 10px 18px rgba(185, 103, 127, 0.10); }
+    .v-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .v-search .fa-search {
+      position: absolute;
+      left: 20px;
+      color: var(--rose);
+      font-size: 17px;
+      pointer-events: none;
+    }
+    .v-search input {
+      width: 100%;
+      height: 52px;
+      padding: 0 52px 0 50px;
+      border: 2px solid var(--pink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: 500 16px var(--sans);
+      outline: none;
+      box-shadow: 0 6px 16px rgba(185, 103, 127, 0.08);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .v-search input::placeholder { color: #b8959f; }
+    .v-search input::-webkit-search-cancel-button { display: none; }
+    .v-search input:focus { border-color: var(--pink-hot); box-shadow: 0 0 0 4px rgba(240, 138, 166, 0.18); }
+    .v-clear {
+      position: absolute;
+      right: 8px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      color: var(--rose-deep);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+    .v-clear:hover { background: var(--pink); }
+    .v-search.has-text .v-clear { display: grid; place-items: center; }
+
+    .v-chips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .v-chips::-webkit-scrollbar { display: none; }
+    .v-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border: 1.5px solid var(--pink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: 600 13px var(--sans);
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .v-chip small {
+      min-width: 20px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--rose-deep);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .v-chip:hover { border-color: var(--pink-hot); transform: translateY(-1px); }
+    .v-chip.is-on { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .v-chip.is-on small { background: rgba(255, 255, 255, 0.25); color: #fff; }
+    .v-chip--hot { border-color: #f1c84f; }
+    .v-chip--hot i { color: #e0a412; }
+    .v-chip--hot.is-on { background: linear-gradient(135deg, #c45a7b, #e48aa3); border-color: #c45a7b; }
+    .v-chip--hot.is-on i { color: #f7d264; }
+
+    /* ---------- Titulos de seccion ---------- */
+    .v-section { padding-top: 34px; scroll-margin-top: 130px; }
+    .v-h2 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(40px, 5.4vw, 56px);
+      line-height: 1.2;
+      color: var(--title);
+    }
+    .v-h2sub {
+      margin: 4px 0 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .v-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font: 700 10.5px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .v-tag--sage { background: var(--sage); }
+    .v-tag--gold { background: #f7d264; color: #8f3b56; }
+
+    /* ---------- Oferta 1: lirios por talla ---------- */
+    .v-lirios {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(240px, 0.8fr) 1.6fr;
+      align-items: end;
+      gap: 26px;
+      margin-top: 26px;
+      padding: 30px 30px 26px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        repeating-linear-gradient(90deg, rgba(248, 196, 210, 0.22) 0 14px, transparent 14px 28px),
+        linear-gradient(160deg, #fff3f6, #fde4ec);
+      overflow: hidden;
+    }
+    .v-lirios__text { align-self: center; }
+    .v-lirios h3 {
+      margin: 12px 0 0;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(34px, 4vw, 46px);
+      line-height: 1;
+      color: var(--ink);
+    }
+    .v-lirios h3 em {
+      display: block;
+      font-family: var(--display);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.82em;
+      color: var(--title);
+      margin-bottom: 2px;
+    }
+    .v-lirios p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+    .v-lirios .v-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--rose-deep);
+    }
+
+    .v-sizes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      gap: 16px;
+    }
+    .v-size {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .v-size__stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border: 3px solid #fff;
+      border-radius: 999px 999px 18px 18px;
+      box-shadow: 0 10px 22px rgba(185, 103, 127, 0.16);
+    }
+    .v-size--s .v-size__stage { height: 190px; background: #fbd9e3; }
+    .v-size--m .v-size__stage { height: 225px; background: #fdf0e0; }
+    .v-size--l .v-size__stage { height: 260px; background: #eef0dc; }
+    .v-size__stage img {
+      height: 86%;
+      width: auto;
+      max-width: 112%;
+      object-fit: contain;
+      margin-bottom: -4%;
+      filter: saturate(1.35) brightness(1.05) drop-shadow(0 10px 12px rgba(150, 60, 95, 0.25));
+      transition: transform 0.45s var(--ease);
+    }
+    .v-size--s .v-size__stage img { height: 78%; }
+    .v-size__count {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rose-deep);
+      font: 700 10.5px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .v-size__name {
+      margin-top: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font: 800 12px var(--sans);
+      letter-spacing: 3px;
+    }
+    .v-size__price {
+      position: relative;
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums;
+      color: var(--rose-deep);
+    }
+    .v-size__price s {
+      display: block;
+      text-align: center;
+      font-size: 0.55em;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .v-size--l .v-size__price strong {
+      display: inline-block;
+      padding: 2px 14px 4px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #c45a7b, #e48aa3);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(185, 103, 127, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+    @media (hover: hover) {
+      .v-size:hover .v-size__stage img { transform: translateY(-8px) rotate(-3deg) scale(1.04); }
+      .v-size:hover .v-size__name { background: var(--rose-deep); }
+    }
+
+    /* Estallido amarillo de descuento */
+    .v-burst {
+      position: absolute;
+      z-index: 2;
+      width: 86px;
+      height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #9c3456;
+      font-family: var(--sans);
+      transform: rotate(12deg);
+      filter: drop-shadow(0 6px 10px rgba(143, 59, 86, 0.32));
+      animation: v-wobble 3.2s ease-in-out infinite;
+    }
+    .v-burst svg { position: absolute; inset: 0; z-index: -1; }
+    .v-burst b { font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+    .v-burst small { font-size: 12px; font-weight: 800; letter-spacing: 3px; padding-left: 3px; }
+    .v-size--l .v-burst { top: -18px; right: -14px; }
+    @keyframes v-wobble { 0%, 100% { transform: rotate(12deg) scale(1); } 50% { transform: rotate(4deg) scale(1.07); } }
+
+    /* ---------- Ofertas 2 y 3 ---------- */
+    .v-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+    /* polaroid + sello festoneado */
+    .v-pol {
+      display: grid;
+      grid-template-columns: 0.9fr 1fr;
+      align-items: center;
+      gap: 22px;
+      padding: 34px 24px 24px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .v-pol .polaroid { width: 100%; padding: 10px 10px 40px; }
+    .v-pol .polaroid__caption { font-size: 19px; bottom: 8px; }
+    .v-pol .promo-seal { width: 104px; height: 104px; margin-top: 14px; }
+    .v-pol .promo-seal strong { font-size: 22px; }
+    @media (hover: hover) {
+      .v-pol:hover .polaroid { transform: rotate(0deg) translateY(-5px) scale(1.02); }
+      .v-pol:hover .promo-seal { transform: rotate(4deg) scale(1.06); }
+    }
+    .v-card-title {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .v-card-text { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+    .v-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font: 700 12px var(--sans);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+
+    /* cupon con muescas */
+    .v-coupon {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.85fr 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+      border-radius: 26px;
+      background: #fbf8ec;
+      color: var(--ink);
+      text-decoration: none;
+      -webkit-mask: radial-gradient(circle 16px at 0 50%, transparent 15.5px, #000 16px) left / 51% 100% no-repeat,
+                    radial-gradient(circle 16px at 100% 50%, transparent 15.5px, #000 16px) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle 16px at 0 50%, transparent 15.5px, #000 16px) left / 51% 100% no-repeat,
+            radial-gradient(circle 16px at 100% 50%, transparent 15.5px, #000 16px) right / 51% 100% no-repeat;
+    }
+    .v-coupon::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 2px dashed rgba(167, 173, 127, 0.75);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+    .v-coupon__img {
+      display: block;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 10px 20px rgba(111, 118, 82, 0.18);
+    }
+    .v-coupon__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    @media (hover: hover) { .v-coupon:hover .v-coupon__img img { transform: scale(1.06); } }
+    .v-coupon__price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dotted rgba(167, 173, 127, 0.6);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
+      font-variant-numeric: lining-nums;
+      color: var(--sage-deep);
+    }
+    .v-coupon__price small { font: 600 11px var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); }
+
+    /* ---------- Rejilla de productos ---------- */
+    .v-count:empty { display: none; }
+    .v-count { margin: 6px 0 0; text-align: center; font-size: 13px; color: var(--ink-soft); min-height: 18px; }
+    .v-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 26px 20px;
+      margin-top: 24px;
+    }
+    .v-card {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px 999px 24px 24px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(185, 103, 127, 0.08);
+      animation: v-pop 0.45s var(--ease) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    @keyframes v-pop { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+    @media (hover: hover) {
+      .v-card:hover { transform: translateY(-6px); box-shadow: 0 18px 32px rgba(185, 103, 127, 0.16); }
+      .v-card:hover .v-card__media img { transform: scale(1.05); }
+    }
+    .v-card__media {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      border-radius: 999px 999px 16px 16px;
+      overflow: hidden;
+      background: var(--pink-soft);
+    }
+    .v-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .v-card__media--cut { background: radial-gradient(circle at 50% 70%, #fff 0 30%, transparent 70%), linear-gradient(180deg, #fde4ec, #f8cfdc); }
+    .v-card__media--cut img { object-fit: contain; padding: 18% 8% 4%; filter: saturate(1.3) drop-shadow(0 8px 10px rgba(150, 60, 95, 0.25)); }
+    .v-badge {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--rose-deep);
+      font: 700 10px var(--sans);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(94, 60, 70, 0.12);
+    }
+    .v-badge--hot { background: #f7d264; color: #8f3b56; }
+    .v-card__body { display: flex; flex: 1; flex-direction: column; padding: 12px 6px 0; text-align: center; }
+    .v-card__title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 1.15; }
+    .v-card__title a { color: var(--ink); text-decoration: none; }
+    .v-card__title a:hover { color: var(--rose-deep); }
+    .v-card__desc {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .v-card__price {
+      margin-top: auto;
+      padding-top: 10px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 25px;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums;
+      color: var(--rose-deep);
+    }
+    .v-card__price small { font: 600 10px var(--sans); letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); margin-right: 4px; }
+    .v-card__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .v-btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      border-radius: 999px;
+      font: 700 12.5px var(--sans);
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .v-btn-sm--ghost { border: 1.5px solid var(--pink); background: #fff; color: var(--rose-deep); }
+    .v-btn-sm--ghost:hover { background: var(--pink-soft); border-color: var(--pink-hot); color: var(--rose-deep); }
+    .v-btn-sm--wa { background: var(--rose); color: #fff; }
+    .v-btn-sm--wa:hover { background: var(--rose-deep); color: #fff; }
+
+    /* Sin resultados */
+    .v-empty {
+      max-width: 460px;
+      margin: 26px auto 0;
+      padding: 28px 22px;
+      border: 2px dashed var(--pink);
+      border-radius: 24px;
+      background: #fff;
+      text-align: center;
+    }
+    .v-empty[hidden] { display: none; }
+    .v-empty strong { display: block; font-family: var(--serif); font-size: 26px; color: var(--ink); }
+    .v-empty p { margin: 8px 0 16px; font-size: 14px; color: var(--ink-soft); }
+    .v-empty .v-btns { justify-content: center; }
+
+    /* ---------- Cierre ---------- */
+    .v-end {
+      margin-top: 44px;
+      padding: 30px 20px 6px;
+      text-align: center;
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(90deg, transparent, var(--pink-hot), transparent) 1;
+    }
+    .v-end .v-h2 { font-size: clamp(36px, 4.6vw, 48px); }
+    .v-end p { max-width: 540px; margin: 8px auto 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+    .v-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+    .v-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border: 2px solid var(--rose);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--rose-deep);
+      font: 700 13px var(--sans);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease);
+    }
+    .v-btn:hover { background: var(--rose); color: #fff; transform: translateY(-2px); }
+    .v-btn--wa { background: var(--rose); color: #fff; }
+    .v-btn--wa:hover { background: var(--rose-deep); border-color: var(--rose-deep); }
+    .v-foot {
+      padding: 0 16px 90px;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+    .v-foot a { color: inherit; text-decoration: none; }
+
+    /* WhatsApp flotante (en esta pagina tambien en movil) */
+    .v-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      font-size: 29px;
+      text-decoration: none;
+      box-shadow: 0 0 0 1.5px var(--pink), 0 8px 18px rgba(0, 0, 0, 0.18);
+      transition: transform 0.3s var(--ease);
+    }
+    .v-wa:hover { color: #fff; transform: scale(1.08); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .v-lirios { grid-template-columns: 1fr; text-align: center; padding: 26px 18px 22px; }
+      .v-lirios .v-hint { justify-content: center; }
+      .v-duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .v-top .v-wrap { height: 58px; }
+      .v-brand { font-size: 28px; }
+      .v-back span { display: none; }
+      .v-back { width: 42px; height: 42px; padding: 0; justify-content: center; }
+      .v-panel { width: calc(100% - 16px); margin-top: 22px; padding: 0 12px 26px; border-radius: 22px; }
+      .v-intro { padding-top: 24px; }
+      .v-title { font-size: 46px; white-space: nowrap; }
+      .v-title::before, .v-title::after { width: 22px; height: 17px; margin: 0 6px 8px; }
+      .v-sub { font-size: 17px; }
+      .v-tools { margin: 14px -12px 0; padding: 10px 12px 8px; }
+      .v-search input { height: 48px; font-size: 15px; }
+      .v-chips { justify-content: flex-start; margin-left: -12px; margin-right: -12px; padding: 0 12px; }
+      .v-section { padding-top: 26px; scroll-margin-top: 118px; }
+
+      .v-sizes { gap: 8px; }
+      .v-size--s .v-size__stage { height: 128px; }
+      .v-size--m .v-size__stage { height: 152px; }
+      .v-size--l .v-size__stage { height: 176px; }
+      .v-size__count { top: 7px; font-size: 8.5px; letter-spacing: 1px; padding: 2px 7px; }
+      .v-size__name { font-size: 10px; letter-spacing: 2px; padding: 4px 10px; }
+      .v-size__price { font-size: 21px; }
+      .v-size--l .v-size__price strong { padding: 2px 8px 3px; border-radius: 10px; }
+      .v-burst { width: 64px; height: 64px; }
+      .v-burst b { font-size: 17px; }
+      .v-burst small { font-size: 9.5px; letter-spacing: 2px; }
+      .v-size--l .v-burst { top: -30px; right: -14px; width: 58px; height: 58px; }
+      .v-size--l .v-size__count { top: 32px; }
+      .v-tag { font-size: 9px; letter-spacing: 1.3px; padding: 4px 10px; }
+
+      .v-pol, .v-coupon { gap: 16px; padding: 28px 16px 18px; }
+      .v-pol { grid-template-columns: 0.8fr 1fr; }
+      .v-coupon { padding: 20px 22px; }
+      .v-card-title { font-size: 25px; }
+      .v-pol .promo-seal { width: 92px; height: 92px; }
+      .v-pol .promo-seal strong { font-size: 19px; }
+      .v-coupon__price { font-size: 30px; flex-wrap: wrap; gap: 2px 8px; }
+
+      .v-grid { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+      .v-card { padding: 7px 7px 10px; }
+      .v-card__body { padding: 10px 2px 0; }
+      .v-card__title { font-size: 17px; }
+      .v-card__desc { font-size: 11.5px; }
+      .v-card__price { font-size: 21px; }
+      .v-card__btns { gap: 5px; }
+      .v-btn-sm { height: 34px; font-size: 12px; gap: 4px; }
+      .v-badge { font-size: 8.5px; letter-spacing: 1.1px; padding: 4px 9px; bottom: 8px; }
+      .v-btn { padding: 12px 20px; font-size: 12px; }
+      .v-foot { font-size: 12px; letter-spacing: 1.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .v-card, .v-burst { animation: none; }
+      .v-size__stage img, .v-card, .v-card__media img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="v-top">
+    <div class="v-wrap">
+      <a href="Catalogo.html" class="v-back" aria-label="Volver al catálogo completo"><i class="fa fa-angle-left"></i><span>Catálogo</span></a>
+      <a href="Catalogo.html" class="v-brand">Rebecca Detalles</a>
+      <a href="carrito.html" class="v-cart" aria-label="Ver carrito"><i class="fa fa-shopping-cart"></i><b id="cartCount">0</b></a>
+    </div>
+  </header>
+
+  <main class="v-panel">
+
+    <!-- Encabezado -->
+    <div class="v-intro">
+      <span class="v-kicker">♥ Barranquilla</span>
+      <h1 class="v-title">Nuestra Vitrina</h1>
+      <p class="v-sub">Una muestra de lo que tenemos hoy. Toca un detalle para verlo o pídelo directo por WhatsApp.</p>
+    </div>
+
+    <!-- Buscador + categorias -->
+    <div class="v-tools" id="tools">
+      <label class="v-search" id="searchBox">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input id="q" type="search" placeholder="Busca: lirios, fresas, desayuno..." autocomplete="off" enterkeyhint="search" aria-label="Buscar en la vitrina">
+        <button type="button" class="v-clear" id="qClear" aria-label="Borrar búsqueda"><i class="fa fa-times"></i></button>
+      </label>
+      <div class="v-chips" id="chips" aria-label="Categorías"></div>
+    </div>
+
+    <!-- Ofertas -->
+    <section class="v-section" id="ofertas">
+      <h2 class="v-h2">Ofertas de la semana</h2>
+      <p class="v-h2sub">Precios especiales por tiempo limitado</p>
+
+      <!-- 1. Lirios por talla -->
+      <article class="v-lirios" id="lirios">
+        <div class="v-lirios__text">
+          <span class="v-tag">Nuevo</span>
+          <h3><em>Ramos de</em>Lirios</h3>
+          <p>Lirios rosados con envoltura en capas y moño. Elige la talla según cuántos lirios quieras regalar.</p>
+          <span class="v-hint"><i class="fa fa-hand-pointer-o"></i> Toca una talla para pedirla</span>
+        </div>
+        <div class="v-sizes">
+          <a class="v-size v-size--s" target="_blank" rel="noopener" data-wa="Hola, quiero el ramo de lirios talla S (2 lirios) de $95.000" href="#">
+            <span class="v-size__stage">
+              <span class="v-size__count">2 lirios</span>
+              <img src="img/lirios/lirio-s.webp" width="537" height="560" alt="Ramo de 2 lirios, talla S">
+            </span>
+            <span class="v-size__name">TALLA S</span>
+            <span class="v-size__price">$95.000</span>
+          </a>
+          <a class="v-size v-size--m" target="_blank" rel="noopener" data-wa="Hola, quiero el ramo de lirios talla M (4 lirios) de $125.000" href="#">
+            <span class="v-size__stage">
+              <span class="v-size__count">4 lirios</span>
+              <img src="img/lirios/lirio-m.webp" width="517" height="560" alt="Ramo de 4 lirios, talla M">
+            </span>
+            <span class="v-size__name">TALLA M</span>
+            <span class="v-size__price">$125.000</span>
+          </a>
+          <a class="v-size v-size--l" target="_blank" rel="noopener" data-wa="Hola, quiero el ramo de lirios talla L (6 lirios) con 20% OFF: $155.000" href="#">
+            <span class="v-burst" data-burst><b>20%</b><small>OFF</small></span>
+            <span class="v-size__stage">
+              <span class="v-size__count">6 lirios</span>
+              <img src="img/lirios/lirio-l.webp" width="588" height="560" alt="Ramo de 6 lirios, talla L">
+            </span>
+            <span class="v-size__name">TALLA L</span>
+            <span class="v-size__price"><strong>$155.000</strong></span>
+          </a>
+        </div>
+      </article>
+
+      <div class="v-duo">
+        <!-- 2. Polaroid con sello -->
+        <a class="v-pol" href="producto.html?origen=floristeria&id=203">
+          <span class="polaroid">
+            <img loading="lazy" decoding="async" src="img/floristeria/Ramo%20Cisne/Envoltura%20rosada%20flores%20rosadas.jpg" alt="Ramo Cisne con envoltura rosada">
+            <span class="polaroid__caption">en 4 colores</span>
+          </span>
+          <span>
+            <span class="v-tag">Promo de la semana</span>
+            <span class="v-card-title">Ramo Cisne</span>
+            <span class="v-card-text">12 a 15 rosas con astromelias, envoltura cisne y moño. Elige el tono que más le guste.</span>
+            <span class="promo-seal" aria-label="Desde $90.000"><small>Desde</small><strong>$90.000</strong></span>
+          </span>
+        </a>
+
+        <!-- 3. Cupon -->
+        <a class="v-coupon" href="producto.html?origen=floristeria&id=207">
+          <span class="v-coupon__img"><img loading="lazy" decoding="async" src="img/canva/canva-04.jpg" alt="Ramillete Solitario de flores amarillas"></span>
+          <span>
+            <span class="v-tag v-tag--sage">Detalle rápido</span>
+            <span class="v-card-title">Ramillete Solitario</span>
+            <span class="v-card-text">Flores con lazo y tarjeta, listo en 2 horas. Con fresas: $80.000.</span>
+            <span class="v-coupon__price"><small>Desde</small>$40.000</span>
+            <span class="v-more-link">Ver detalle <i class="fa fa-angle-right"></i></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="v-section" id="vitrina">
+      <h2 class="v-h2" id="gridTitle">En la vitrina</h2>
+      <p class="v-h2sub" id="gridSub">Algunos de nuestros favoritos</p>
+      <p class="v-count" id="count" aria-live="polite"></p>
+      <div class="v-grid" id="grid"></div>
+      <div class="v-empty" id="empty" hidden>
+        <strong>No lo tenemos en la vitrina</strong>
+        <p id="emptyText">Pero puede que sí lo hagamos. Escríbenos y te lo cotizamos.</p>
+        <div class="v-btns">
+          <a class="v-btn v-btn--wa" id="emptyWa" target="_blank" rel="noopener" href="#"><i class="fa fa-whatsapp"></i> Preguntar</a>
+          <button type="button" class="v-btn" id="emptyReset">Ver todo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="v-end">
+      <h2 class="v-h2">¿Buscas algo más?</h2>
+      <p>Esto es solo una muestra. En el catálogo completo hay más desayunos, anchetas y cajas con fresas; y si tienes una idea, la armamos contigo.</p>
+      <div class="v-btns">
+        <a class="v-btn" href="Catalogo.html#catalogo"><i class="fa fa-th-large"></i> Ver catálogo completo</a>
+        <a class="v-btn v-btn--wa" target="_blank" rel="noopener" data-wa="Hola, vi la vitrina y quiero cotizar un detalle" href="#"><i class="fa fa-whatsapp"></i> Cotizar por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v-foot">♥ <a href="Catalogo.html">Rebecca Detalles</a> · Barranquilla ♥</footer>
+
+  <a class="v-wa" target="_blank" rel="noopener" data-wa="Hola, vi la vitrina y quiero hacer un pedido" href="#" aria-label="Pedir por WhatsApp"><i class="fa fa-whatsapp"></i></a>
+
+  <script>
+    /* ------------------------------------------------------------------
+       Productos de la vitrina. Para cambiar la muestra, edita esta lista.
+       - origen/id: abren la ficha en producto.html
+       - oferta: true -> aparece en la categoria "Ofertas"
+       - destacado: true -> ya tiene su propia presentacion arriba, asi que
+         en la rejilla solo sale al buscar o filtrar
+       ------------------------------------------------------------------ */
+    const WA = 'https://wa.me/573195400473';
+    const CATS = [
+      { id: 'todos', label: 'Todos' },
+      { id: 'ofertas', label: 'Ofertas', icon: 'fa-star', hot: true },
+      { id: 'ramos', label: 'Ramos' },
+      { id: 'desayunos', label: 'Desayunos' },
+      { id: 'cajas', label: 'Cajas y fresas' }
+    ];
+    const PRODUCTOS = [
+      { nombre: 'Ramo de Lirios', cat: 'ramos', oferta: true, destacado: true, ancla: 'lirios',
+        precio: '$95.000', desde: true, badge: '20% OFF en talla L', hot: true, img: 'img/lirios/lirio-m.webp', recorte: true,
+        desc: 'Lirios rosados en talla S, M o L: 2, 4 o 6 lirios.', tags: 'lirio tallas rosado promo descuento' },
+      { nombre: 'Ramo Cisne', cat: 'ramos', oferta: true, destacado: true, origen: 'floristeria', id: 203,
+        precio: '$90.000', desde: true, badge: 'Promo de la semana', img: 'img/floristeria/Ramo Cisne/Envoltura rosada flores rosadas.jpg',
+        desc: '12 a 15 rosas con astromelias, envoltura cisne y moño.', tags: 'rosas flores' },
+      { nombre: 'Ramillete Solitario', cat: 'ramos', oferta: true, destacado: true, origen: 'floristeria', id: 207,
+        precio: '$40.000', desde: true, badge: 'Oferta', img: 'img/canva/canva-04.jpg',
+        desc: 'Flores con lazo y tarjeta, listo en 2 horas. Con fresas $80.000.', tags: 'flores amarillas economico barato rapido fresas' },
+      { nombre: 'Desayuno Rebecca Deluxe', cat: 'desayunos', origen: 'desayunos', id: 1,
+        precio: '$230.000', badge: 'Favorito', img: 'img/rebecca-deluxe-1.jpg',
+        desc: 'Waffles de corazón, parfait, fresas, sándwich y globos.', tags: 'globos cumpleanos aniversario sorpresa' },
+      { nombre: 'Love Box', cat: 'cajas', origen: 'fresas', id: 310,
+        precio: '$155.000', badge: 'Top pedido', img: 'IMG_0612.JPG',
+        desc: 'Ramo de 12 rosas con fresas u Oreos con chocolate, en caja.', tags: 'rosas fresas chocolate oreo san valentin' },
+      { nombre: 'Ramo Cisne Rosas', cat: 'ramos', origen: 'floristeria', id: 202,
+        precio: '$120.000', img: 'img/canva/canva-13.jpg',
+        desc: '12 rosas rosadas en envoltura cisne con moño.', tags: 'rosas rosadas flores' },
+      { nombre: 'Caja de Sueños', cat: 'desayunos', origen: 'anchetas', id: 101,
+        precio: '$100.000', img: 'img/canva/canva-10.jpg',
+        desc: 'Jugo, parfait, frutas y pasabocas en caja decorada.', tags: 'ancheta desayuno sorpresa caja suenos' },
+      { nombre: 'Corazón Becca', cat: 'cajas', origen: 'fresas', id: 303,
+        precio: '$195.000', badge: 'Premium', img: 'Fresas.jpg',
+        desc: 'Caja corazón con rosas y 18 fresas con chocolate.', tags: 'corazon rosas fresas chocolate' },
+      { nombre: 'Ramo Cisne Girasoles', cat: 'ramos', origen: 'floristeria', id: 204,
+        precio: '$105.000', img: 'img/canva/canva-02.jpg',
+        desc: '5 o 6 girasoles con astromelias en envoltura cisne.', tags: 'girasoles flores amarillas' },
+      { nombre: 'Ramo con Corazón Ferrero', cat: 'ramos', origen: 'floristeria', id: 203,
+        precio: '$140.000', img: 'img/canva/canva-17.jpg',
+        desc: 'Ramo cisne de rosas con corazón de chocolates Ferrero.', tags: 'rosas rojas chocolate ferrero corazon' },
+      { nombre: 'Dear Box', cat: 'cajas', origen: 'fresas', id: 304,
+        precio: '$75.000', desde: true, img: 'IMG_0618.JPG',
+        desc: 'Rosas eternas, fresas decoradas y vino espumoso opcional.', tags: 'rosas eternas fresas vino caja' }
+    ];
+
+    const $ = (s) => document.querySelector(s);
+    const els = {
+      q: $('#q'), box: $('#searchBox'), clear: $('#qClear'), chips: $('#chips'), tools: $('#tools'),
+      ofertas: $('#ofertas'), vitrina: $('#vitrina'), grid: $('#grid'), title: $('#gridTitle'), sub: $('#gridSub'),
+      count: $('#count'), empty: $('#empty'), emptyText: $('#emptyText'), emptyWa: $('#emptyWa'), emptyReset: $('#emptyReset')
+    };
+    const state = { cat: 'todos', q: '' };
+
+    const waLink = (msg) => WA + '?text=' + encodeURIComponent(msg);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const track = () => { try { const d = JSON.parse(localStorage.getItem('detallesAnalytics') || '{}'); d.whatsapp_click = (d.whatsapp_click || 0) + 1; d._last = new Date().toISOString(); localStorage.setItem('detallesAnalytics', JSON.stringify(d)); } catch (e) {} };
+
+    // Enlaces de WhatsApp con mensaje listo
+    document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa); a.addEventListener('click', track); });
+
+    // Estallido amarillo (estrella de 18 puntas)
+    function burstSvg() {
+      const pts = [];
+      for (let i = 0; i < 36; i++) {
+        const r = i % 2 ? 40.5 : 49, t = Math.PI * i / 18 - Math.PI / 2;
+        pts.push((50 + r * Math.cos(t)).toFixed(2) + ' ' + (50 + r * Math.sin(t)).toFixed(2));
+      }
+      return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M' + pts.join('L') + 'Z" fill="#f7d264"/>' +
+        '<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.6 2.2"/></svg>';
+    }
+    document.querySelectorAll('[data-burst]').forEach((b) => b.insertAdjacentHTML('afterbegin', burstSvg()));
+
+    // Chips de categorias con su conteo
+    const inCat = (p, cat) => cat === 'todos' || (cat === 'ofertas' ? p.oferta : p.cat === cat);
+    els.chips.innerHTML = CATS.map((c) =>
+      `<button type="button" class="v-chip${c.hot ? ' v-chip--hot' : ''}" data-cat="${c.id}" aria-pressed="false">` +
+      `${c.icon ? `<i class="fa ${c.icon}"></i>` : ''}${c.label} <small>${PRODUCTOS.filter((p) => inCat(p, c.id)).length}</small></button>`
+    ).join('');
+
+    function matches(p, q) {
+      if (!q) return true;
+      // cada palabra buscada debe ser el inicio de una palabra del producto
+      // (o su singular: "desayunos" encuentra "desayuno", "girasol" encuentra "girasoles")
+      const words = norm([p.nombre, p.desc, p.tags || '', p.badge || '', p.cat].join(' ')).split(/[^a-z0-9%]+/);
+      return norm(q).split(/[^a-z0-9%]+/).filter(Boolean).every((w) => {
+        const stems = [w];
+        if (w.length > 3 && w.endsWith('s')) stems.push(w.slice(0, -1));
+        if (w.length > 4 && w.endsWith('es')) stems.push(w.slice(0, -2));
+        return words.some((x) => x.startsWith(w) || stems.includes(x));
+      });
+    }
+
+    function card(p, i) {
+      const href = p.ancla ? '#' + p.ancla : `producto.html?origen=${p.origen}&id=${p.id}`;
+      const src = encodeURI(p.img);
+      const msg = `Hola, vi en la vitrina el ${p.nombre} (${p.desde ? 'desde ' : ''}${p.precio}) y quiero pedirlo`;
+      return `<article class="v-card" style="--i:${i}">
+        <a class="v-card__media${p.recorte ? ' v-card__media--cut' : ''}" href="${href}" ${p.ancla ? 'data-anchor="' + p.ancla + '"' : ''}>
+          <img loading="lazy" decoding="async" src="${src}" alt="${esc(p.nombre)}">
+          ${p.badge ? `<span class="v-badge${p.hot ? ' v-badge--hot' : ''}">${esc(p.badge)}</span>` : ''}
+        </a>
+        <div class="v-card__body">
+          <h3 class="v-card__title"><a href="${href}" ${p.ancla ? 'data-anchor="' + p.ancla + '"' : ''}>${esc(p.nombre)}</a></h3>
+          <p class="v-card__desc">${esc(p.desc)}</p>
+          <div class="v-card__price">${p.desde ? '<small>Desde</small>' : ''}${p.precio}</div>
+          <div class="v-card__btns">
+            <a class="v-btn-sm v-btn-sm--ghost" href="${href}" ${p.ancla ? 'data-anchor="' + p.ancla + '"' : ''}>Ver</a>
+            <a class="v-btn-sm v-btn-sm--wa" href="${waLink(msg)}" target="_blank" rel="noopener" data-track><i class="fa fa-whatsapp"></i> Pedir</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const q = state.q.trim();
+      const filtering = !!q || (state.cat !== 'todos' && state.cat !== 'ofertas');
+      const showOffers = !q && (state.cat === 'todos' || state.cat === 'ofertas');
+      const showGrid = !(state.cat === 'ofertas' && !q);
+
+      els.chips.querySelectorAll('.v-chip').forEach((c) => {
+        const on = c.dataset.cat === state.cat;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on);
+      });
+      els.box.classList.toggle('has-text', !!state.q);
+      els.ofertas.hidden = !showOffers;
+      els.vitrina.hidden = !showGrid;
+      if (!showGrid) return;
+
+      const list = PRODUCTOS.filter((p) => inCat(p, state.cat) && matches(p, q) && (filtering || !p.destacado));
+      const catName = CATS.find((c) => c.id === state.cat).label;
+      if (q) {
+        els.title.textContent = 'Resultados';
+        els.sub.textContent = state.cat === 'todos' ? 'En toda la vitrina' : 'En ' + catName;
+      } else if (filtering) {
+        els.title.textContent = catName;
+        els.sub.textContent = 'Lo que tenemos hoy';
+      } else {
+        els.title.textContent = 'En la vitrina';
+        els.sub.textContent = 'Algunos de nuestros favoritos';
+      }
+      els.count.textContent = q ? `${list.length} ${list.length === 1 ? 'detalle' : 'detalles'} para «${q}»` : '';
+      els.grid.innerHTML = list.map(card).join('');
+      els.empty.hidden = list.length > 0;
+      if (!list.length) {
+        els.emptyText.textContent = `No encontramos «${q}» en la vitrina, pero puede que sí lo hagamos. Escríbenos y te lo cotizamos.`;
+        els.emptyWa.href = waLink(`Hola, ¿tienen ${q}? Lo busqué en la vitrina`);
+      }
+    }
+
+    // Lleva la vista al primer bloque visible si quedo por encima de la pantalla
+    function scrollToResults() {
+      const target = !els.ofertas.hidden ? els.ofertas : els.vitrina;
+      const top = target.getBoundingClientRect().top - els.tools.offsetHeight - 8;
+      if (top < 0) window.scrollBy({ top, behavior: 'smooth' });
+    }
+
+    function syncUrl() {
+      try {
+      const u = new URL(location.href);
+      state.q.trim() ? u.searchParams.set('q', state.q.trim()) : u.searchParams.delete('q');
+      state.cat !== 'todos' ? u.searchParams.set('cat', state.cat) : u.searchParams.delete('cat');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+
+    function setState(patch, scroll) {
+      Object.assign(state, patch);
+      render();
+      syncUrl();
+      if (scroll) scrollToResults();
+    }
+
+    let typing;
+    els.q.addEventListener('input', () => {
+      state.q = els.q.value;
+      render();
+      clearTimeout(typing);
+      typing = setTimeout(() => { syncUrl(); scrollToResults(); }, 350);
+    });
+    els.q.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); els.q.blur(); scrollToResults(); }
+      if (e.key === 'Escape') { els.q.value = ''; setState({ q: '' }); }
+    });
+    els.clear.addEventListener('click', () => { els.q.value = ''; setState({ q: '' }); els.q.focus(); });
+    els.chips.addEventListener('click', (e) => {
+      const b = e.target.closest('.v-chip');
+      if (b) setState({ cat: b.dataset.cat }, true);
+    });
+    els.emptyReset.addEventListener('click', () => { els.q.value = ''; setState({ q: '', cat: 'todos' }, true); });
+
+    // Tarjeta de lirios: vuelve a la presentacion por tallas
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-anchor]');
+      if (a) {
+        e.preventDefault();
+        els.q.value = '';
+        setState({ q: '', cat: 'todos' });
+        document.getElementById(a.dataset.anchor).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (e.target.closest('[data-track]')) track();
+    });
+
+    // Sombra del buscador cuando queda pegado arriba
+    const sentinel = document.createElement('div');
+    els.tools.before(sentinel);
+    new IntersectionObserver(([en]) => els.tools.classList.toggle('is-stuck', !en.isIntersecting)).observe(sentinel);
+
+    // Contador del carrito (mismo almacenamiento que el resto del sitio)
+    function updateCart() {
+      let n = 0;
+      try { n = (JSON.parse(localStorage.getItem('detallesCart')) || []).reduce((s, i) => s + (i.qty || 0), 0); } catch (e) {}
+      const b = $('#cartCount');
+      b.textContent = n;
+      b.style.display = n > 0 ? 'block' : 'none';
+    }
+    updateCart();
+    window.addEventListener('storage', updateCart);
+
+    // Estado inicial desde la URL (?q=...&cat=...)
+    const params = new URLSearchParams(location.search);
+    const startCat = params.get('cat');
+    if (CATS.some((c) => c.id === startCat)) state.cat = startCat;
+    state.q = els.q.value = params.get('q') || '';
+    render();
+  </script>
+</body>
+</html>
