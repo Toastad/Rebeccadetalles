@@ -805,7 +805,7 @@
     <div class="v-intro">
       <span class="v-kicker">♥ Barranquilla</span>
       <h1 class="v-title">Nuestra Vitrina</h1>
-      <p class="v-sub">Una muestra de lo que tenemos hoy. Toca un detalle para verlo o pídelo directo por WhatsApp.</p>
+      <p class="v-sub">Una muestra de lo que tenemos hoy. Toca un detalle para verlo, elige cómo lo quieres y completa tu pedido.</p>
     </div>
 
     <!-- Buscador + categorias -->
@@ -832,7 +832,7 @@
           <span class="v-hint"><i class="fa fa-hand-pointer-o"></i> Toca una talla para pedirla</span>
         </div>
         <div class="v-sizes">
-          <a class="v-size v-size--s" target="_blank" rel="noopener" data-pedido data-wa="Hola, quiero el ramo de lirios talla S (2 lirios) de $95.000" href="#">
+          <a class="v-size v-size--s" href="producto.html?origen=vitrina&amp;id=211&amp;variante=0&amp;pedir=1">
             <span class="v-size__stage">
               <span class="v-size__count">2 lirios</span>
               <img src="img/lirios/lirio-s.webp" width="537" height="560" alt="Ramo de 2 lirios, talla S">
@@ -840,7 +840,7 @@
             <span class="v-size__name">TALLA S</span>
             <span class="v-size__price">$95.000</span>
           </a>
-          <a class="v-size v-size--m" target="_blank" rel="noopener" data-pedido data-wa="Hola, quiero el ramo de lirios talla M (4 lirios) de $125.000" href="#">
+          <a class="v-size v-size--m" href="producto.html?origen=vitrina&amp;id=211&amp;variante=1&amp;pedir=1">
             <span class="v-size__stage">
               <span class="v-size__count">4 lirios</span>
               <img src="img/lirios/lirio-m.webp" width="517" height="560" alt="Ramo de 4 lirios, talla M">
@@ -848,7 +848,7 @@
             <span class="v-size__name">TALLA M</span>
             <span class="v-size__price">$125.000</span>
           </a>
-          <a class="v-size v-size--l" target="_blank" rel="noopener" data-pedido data-wa="Hola, quiero el ramo de lirios talla L (6 lirios) con 20% OFF: $155.000" href="#">
+          <a class="v-size v-size--l" href="producto.html?origen=vitrina&amp;id=211&amp;variante=2&amp;pedir=1">
             <span class="v-burst" data-burst><b>20%</b><small>OFF</small></span>
             <span class="v-size__stage">
               <span class="v-size__count">6 lirios</span>
@@ -862,7 +862,7 @@
 
       <div class="v-duo">
         <!-- 2. Polaroid con sello -->
-        <a class="v-pol" href="producto.html?origen=floristeria&id=203">
+        <a class="v-pol" href="producto.html?origen=vitrina&amp;id=203">
           <span class="polaroid">
             <img loading="lazy" decoding="async" src="img/floristeria/Ramo%20Cisne/Envoltura%20rosada%20flores%20rosadas.jpg" alt="Ramo Cisne con envoltura rosada">
             <span class="polaroid__caption">en 4 colores</span>
@@ -876,7 +876,7 @@
         </a>
 
         <!-- 3. Cupon -->
-        <a class="v-coupon" href="producto.html?origen=floristeria&id=207">
+        <a class="v-coupon" href="producto.html?origen=vitrina&amp;id=207">
           <span class="v-coupon__img"><img loading="lazy" decoding="async" src="img/canva/canva-04.jpg" alt="Ramillete Solitario de flores amarillas"></span>
           <span>
             <span class="v-tag v-tag--sage">Detalle rápido</span>
@@ -918,13 +918,13 @@
 
   <footer class="v-foot">♥ <a href="Catalogo.html">Rebecca Detalles</a> · Barranquilla ♥<br><a class="v-terms" href="terminos.html">Términos y condiciones</a></footer>
 
-  <a class="v-wa" target="_blank" rel="noopener" data-pedido data-wa="Hola, vi la vitrina y quiero hacer un pedido" href="#" aria-label="Pedir por WhatsApp"><i class="fa fa-whatsapp"></i></a>
+  <a class="v-wa" target="_blank" rel="noopener" data-wa="Hola, tengo una pregunta" href="#" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><i class="fa fa-whatsapp"></i></a>
 
-  <script src="terminos.js"></script>
   <script>
     /* ------------------------------------------------------------------
        Productos de la vitrina. Para cambiar la muestra, edita esta lista.
-       - origen/id: abren la ficha en producto.html
+       - id (y variante): abren la ficha en producto.html, donde se llena
+         el formulario del pedido (direccion, fecha, etc.) antes del carrito
        - oferta: true -> aparece en la categoria "Ofertas"
        - destacado: true -> ya tiene su propia presentacion arriba, asi que
          en la rejilla solo sale al buscar o filtrar
@@ -938,12 +938,15 @@
       { id: 'cajas', label: 'Cajas y fresas' }
     ];
     const PRODUCTOS = [
-      { nombre: 'Ramo de Lirios', cat: 'ramos', oferta: true, destacado: true, ancla: 'lirios',
+      { nombre: 'Ramo de Lirios', cat: 'ramos', oferta: true, destacado: true, ancla: 'lirios', id: 211,
         precio: '$95.000', desde: true, badge: '20% OFF en talla L', hot: true, img: 'img/lirios/lirio-m.webp', recorte: true,
         desc: 'Lirios rosados en talla S, M o L: 2, 4 o 6 lirios.', tags: 'lirio tallas rosado promo descuento' },
       { nombre: 'Ramo Cisne', cat: 'ramos', oferta: true, destacado: true, origen: 'floristeria', id: 203,
         precio: '$90.000', desde: true, badge: 'Promo de la semana', img: 'img/floristeria/Ramo Cisne/Envoltura rosada flores rosadas.jpg',
         desc: '12 a 15 rosas con astromelias, envoltura cisne y moño.', tags: 'rosas flores' },
+      { nombre: 'Ramo Buchón', cat: 'ramos', origen: 'floristeria', id: 208,
+        precio: '$95.000', desde: true, badge: 'Nuevo', img: 'img/floristeria/Ramo Buchon/buchon-mixto.webp',
+        desc: 'De 22 a 200 rosas en papel coreano. Con Ferreros, cinta o peluche.', tags: 'rosas buchon buchón grande peluche oso ferrero cinta mama mamá 100 rosas' },
       { nombre: 'Ramillete Solitario', cat: 'ramos', oferta: true, destacado: true, origen: 'floristeria', id: 207,
         precio: '$40.000', desde: true, badge: 'Oferta', img: 'img/canva/canva-04.jpg',
         desc: 'Flores con lazo y tarjeta, listo en 2 horas. Con fresas $80.000.', tags: 'flores amarillas economico barato rapido fresas' },
@@ -965,7 +968,7 @@
       { nombre: 'Ramo Cisne Girasoles', cat: 'ramos', origen: 'floristeria', id: 204,
         precio: '$105.000', img: 'img/canva/canva-02.jpg',
         desc: '5 o 6 girasoles con astromelias en envoltura cisne.', tags: 'girasoles flores amarillas' },
-      { nombre: 'Ramo con Corazón Ferrero', cat: 'ramos', origen: 'floristeria', id: 203,
+      { nombre: 'Ramo con Corazón Ferrero', cat: 'ramos', origen: 'floristeria', id: 203, variante: 2,
         precio: '$140.000', img: 'img/canva/canva-17.jpg',
         desc: 'Ramo cisne de rosas con corazón de chocolates Ferrero.', tags: 'rosas rojas chocolate ferrero corazon' },
       { nombre: 'Dear Box', cat: 'cajas', origen: 'fresas', id: 304,
@@ -1022,9 +1025,10 @@
     }
 
     function card(p, i) {
-      const href = p.ancla ? '#' + p.ancla : `producto.html?origen=${p.origen}&id=${p.id}`;
+      const ficha = `producto.html?origen=vitrina&amp;id=${p.id}${p.variante != null ? '&amp;variante=' + p.variante : ''}`;
+      const href = p.ancla ? '#' + p.ancla : ficha;
+      const pedir = ficha + '&amp;pedir=1';
       const src = encodeURI(p.img);
-      const msg = `Hola, vi en la vitrina el ${p.nombre} (${p.desde ? 'desde ' : ''}${p.precio}) y quiero pedirlo`;
       return `<article class="v-card" style="--i:${i}">
         <a class="v-card__media${p.recorte ? ' v-card__media--cut' : ''}" href="${href}" ${p.ancla ? 'data-anchor="' + p.ancla + '"' : ''}>
           <img loading="lazy" decoding="async" src="${src}" alt="${esc(p.nombre)}">
@@ -1036,7 +1040,7 @@
           <div class="v-card__price">${p.desde ? '<small>Desde</small>' : ''}${p.precio}</div>
           <div class="v-card__btns">
             <a class="v-btn-sm v-btn-sm--ghost" href="${href}" ${p.ancla ? 'data-anchor="' + p.ancla + '"' : ''}>Ver</a>
-            <a class="v-btn-sm v-btn-sm--wa" href="${waLink(msg)}" target="_blank" rel="noopener" data-track data-pedido><i class="fa fa-whatsapp"></i> Pedir</a>
+            <a class="v-btn-sm v-btn-sm--wa" href="${pedir}" aria-label="Pedir ${esc(p.nombre)}"><i class="fa fa-shopping-bag"></i> Pedir</a>
           </div>
         </div>
       </article>`;
