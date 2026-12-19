@@ -493,6 +493,31 @@
       }
     }
 
+    .addon-list { display: grid; gap: 8px; margin-top: 4px; }
+    .addon-item {
+      border: 1px solid #efbfd3; border-radius: 10px; background: #fff;
+      padding: 10px 12px; transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .addon-item.is-active { border-color: #e05b95; background: linear-gradient(180deg, #ffeff6 0%, #fff7fb 100%); box-shadow: 0 8px 16px rgba(201, 115, 139, 0.14); }
+    .addon-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .addon-row input { accent-color: #e05b95; width: 18px; height: 18px; margin: 0 8px 0 0; flex: none; }
+    .addon-row .variant-name { flex: 1; }
+    .addon-hint { display: block; font-size: 11px; font-weight: 600; color: #a07a8f; margin-top: 2px; }
+    .addon-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .addon-size {
+      border: 1px solid #efbfd3; border-radius: 999px; background: #fff; color: #5a3650;
+      font-size: 12px; font-weight: 700; padding: 7px 12px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .addon-size b { color: #c2577f; font-weight: 800; margin-left: 4px; }
+    .addon-size.is-active { background: #e05b95; border-color: #e05b95; color: #fff; }
+    .addon-size.is-active b { color: #fff; }
+    .addon-text { display: none; margin-top: 8px; }
+    .addon-item.is-active .addon-text { display: block; }
+    .addon-text label { font-size: 12px; font-weight: 700; color: #8a5b74; display: block; margin-bottom: 4px; }
+    .addon-text input { width: 100%; box-sizing: border-box; border: 1px solid #efbfd3; border-radius: 8px; padding: 9px 10px; font-size: 14px; }
+    .addon-total { margin-top: 10px; font-size: 13px; font-weight: 800; color: #5a3650; text-align: right; }
+    .addon-total span { color: #c2577f; }
+
     .variant-grid {
       display: grid;
       gap: 8px;
@@ -986,6 +1011,7 @@
               </summary>
               <div class="config-content">
                 <div id="variantWrapper"></div>
+                <div id="addonsWrapper"></div>
                 <div class="config-grid">
                   <div class="config-field">
                     <label for="qtyInput">Cantidad</label>
@@ -1188,12 +1214,12 @@
       { id: 201, name: 'Ramo Flores Amarillas', desc: 'Ramo de flores amarillas variadas con decoracion clasica.', price: '80.000', img: 'img/floristeria/WhatsApp Image 2026-03-22 at 2.44.51 PM.jpeg', imageFolder: 'img/floristeria/', category: 'Rosas', images: ['img/floristeria/WhatsApp Image 2026-03-22 at 2.44.51 PM.jpeg', 'img/floristeria/WhatsApp Image 2026-03-22 at 2.44.51 PM (1).jpeg'], contents: ['Flores amarillas variadas', 'Astromelias o follaje', 'Mono y decoracion'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio' },
       { id: 202, name: 'Ramo Cisne Rosas', desc: 'Ramo de 12 rosas con envoltura cisne y decoracion premium.', price: '120.000', img: 'IMG_0612.JPG', imageFolder: 'img/floristeria/', category: 'Rosas', images: ['IMG_0612.JPG', 'Floristeria.jpg'], contents: ['Ramo de 12 rosas', 'Astromelias o follaje', 'Envoltura cisne', 'Mono y decoracion'], shipping: '0', prepTime: '4 horas', note: 'Colores disponibles: rojo, rosado, blanco y amarillo. No incluye domicilio.' },
       { id: 203, name: 'Ramo Cisne', desc: 'Ramo de 12-15 rosas con astromelias o follaje, envoltura cisne y moño decorativo.', price: '90.000', img: 'img/floristeria/Ramo Cisne/Envoltura rosada flores rosadas.jpg', imageFolder: 'img/floristeria/Ramo Cisne/', category: 'Rosas', images: ['img/floristeria/Ramo Cisne/Envoltura rosada flores rosadas.jpg', 'img/floristeria/Ramo Cisne/Envoltura dorada flores rosadas.jpg', 'img/floristeria/Ramo Cisne/Envoltura dorada flores rojas.jpg', 'img/floristeria/Ramo Cisne/Envoltura dorada flores amarillas.jpg', 'img/floristeria/Ramo Cisne/Thumbnail.jpg', 'img/floristeria/Ramo Cisne/Thumbnail 2.jpg'], colorImages: { 'Todo rosa': 'img/floristeria/Ramo Cisne/Envoltura rosada flores rosadas.jpg', 'Flores rosadas': 'img/floristeria/Ramo Cisne/Envoltura dorada flores rosadas.jpg', 'Flores rojas': 'img/floristeria/Ramo Cisne/Envoltura dorada flores rojas.jpg', 'Flores amarillas': 'img/floristeria/Ramo Cisne/Envoltura dorada flores amarillas.jpg' }, contents: ['Ramo de 12-15 rosas con astromelias o follaje', 'Envoltura cisne', 'Moño y decoracion', 'Opcional: corazon de chocolate'], shipping: '0', prepTime: '4 horas', note: 'No incluye domicilio. Con corazon de chocolate: Adros $120.000 o Ferreros $140.000' },
+      { id: 211, name: 'Ramo de Lirios', desc: 'Lirios rosados con envoltura en capas y moño. Elige la talla: S (2 lirios), M (4 lirios) o L (6 lirios).', price: '95.000', img: 'img/lirios/ramo-lirios-m.webp', imageFolder: 'img/lirios/', category: 'Ramos Mixtos', images: ['img/lirios/ramo-lirios-s.jpg', 'img/lirios/ramo-lirios-m.webp', 'img/lirios/ramo-lirios-l.webp'], contents: ['Lirios rosados: 2 en talla S, 4 en talla M o 6 en talla L', 'Flores de relleno y follaje', 'Envoltura en capas', 'Moño y tarjeta'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio. Talla L con 20% de descuento.' },
       { id: 210, name: 'Ramo Rosas Eternas', desc: 'Ramo de rosas eternas de listón para conservar el detalle.', price: '130.000', img: 'IMG_0618.JPG', imageFolder: 'img/floristeria/', category: 'Rosas', images: ['IMG_0618.JPG', 'Floristeria.jpg'], contents: ['Ramo de rosas eternas', 'Moño y decoración'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio' },
       { id: 204, name: 'Ramo Cisne Girasoles', desc: 'Ramo con 5-6 girasoles en presentacion cisne.', price: '105.000', img: 'Floristeria.jpg', imageFolder: 'img/floristeria/', category: 'Ramos Mixtos', images: ['Floristeria.jpg', 'IMG_0618.JPG'], contents: ['5-6 girasoles', 'Astromelias o follaje', 'Envoltura cisne', 'Mono y decoracion'], shipping: '0', prepTime: '4 horas', note: 'No incluye domicilio' },
       { id: 205, name: 'Ramo Cisne en Combo', desc: 'Ramo con fresas o choco-oreos para detalle doble. Con girasoles $145.000 o con rosas $160.000.', price: '145.000', img: 'IMG_0618.JPG', imageFolder: 'img/floristeria/', stock: false, category: 'Ramos Mixtos', images: ['IMG_0618.JPG', 'Floristeria.jpg', 'IMG_0612.JPG'], contents: ['7 girasoles o 12 rosas', 'Astromelias o Follaje', 'Fresas o Choco-oreos', 'Envoltura cisne', 'Decoracion'], shipping: '0', prepTime: '4-5 horas', note: 'No incluye domicilio. Precio varía según presentación.' },
       { id: 207, name: 'Ramillete Solitario', desc: 'Ramillete sencillo para un detalle rápido y bonito. Sin fresas $40.000 — con fresas $80.000.', price: '40.000', img: 'Floristeria.jpg', imageFolder: 'img/floristeria/', category: 'Floristeria Especiales', images: ['Floristeria.jpg', 'IMG_0612.JPG'], contents: ['Ramillete de flores amarillas', 'Tarjeta', 'Lazo', 'Fondo alusivo'], shipping: '0', prepTime: '2 horas', note: 'Precio varía con fresas. No incluye domicilio' },
-      { id: 208, name: 'Ramo Buchon 22 Rosas', desc: 'Ramo buchon elegante para ocasiones especiales.', price: '130.000', img: 'IMG_0618.JPG', imageFolder: 'img/floristeria/', category: 'Floristeria Especiales', images: ['IMG_0618.JPG', 'IMG_0612.JPG'], contents: ['22 rosas', 'Empaque premium', 'Decoracion y lazo'], shipping: '0', prepTime: '5-6 horas', note: 'Papel coreano segun disponibilidad' },
-      { id: 209, name: 'Ramo Buchon 36 Rosas', desc: 'Version amplia de ramo buchon con mayor volumen.', price: '210.000', img: 'IMG_0612.JPG', imageFolder: 'img/floristeria/', category: 'Floristeria Especiales', images: ['IMG_0612.JPG', 'IMG_0618.JPG'], contents: ['36 rosas', 'Empaque premium', 'Acabado de lujo'], shipping: '0', prepTime: '5-6 horas', note: 'No incluye domicilio' },
+      { id: 208, name: 'Ramo Buchón', desc: 'Ramo de rosas en papel coreano, de 22 a 200 rosas. Elige el color y agrega Ferreros, cinta con mensaje o peluche.', price: '95.000', img: 'img/floristeria/Ramo Buchon/buchon-mixto.webp', imageFolder: 'img/floristeria/Ramo Buchon/', category: 'Floristeria Especiales', images: ['img/floristeria/Ramo Buchon/buchon-mixto.webp', 'img/floristeria/Ramo Buchon/buchon-rojo-peluche.webp', 'img/floristeria/Ramo Buchon/buchon-rojo.webp', 'img/floristeria/Ramo Buchon/buchon-rosado.webp'], colorImages: { 'Mixtas': 'img/floristeria/Ramo Buchon/buchon-mixto.webp', 'Rojas': 'img/floristeria/Ramo Buchon/buchon-rojo.webp', 'Rosadas': 'img/floristeria/Ramo Buchon/buchon-rosado.webp' }, contents: ['Rosas naturales (22 a 200, según el tamaño)', 'Papel coreano según disponibilidad', 'Moño y decoración', 'Opcional: 5 Ferreros, cinta personalizada y peluche'], shipping: '0', prepTime: '5-6 horas', note: 'Papel coreano según disponibilidad. Peluche: modelos según disponibilidad. No incluye domicilio.' },
       // fresas
       { id: 301, name: 'Corazon Mini Dulce', desc: 'Caja corazon con fresas decoradas y rosas eternas.', price: '105.000', img: 'Fresas.jpg', category: 'Cajas de Fresas', images: ['Fresas.jpg', 'IMG_0612.JPG'], contents: ['Fresas cubiertas de chocolate', 'Rosas eternas', 'Caja en forma de corazon', 'Lazo y tarjeta'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio' },
         { id: 301, name: 'Corazon Mini Dulce', desc: 'Caja corazon con fresas decoradas y rosas eternas.', price: '105.000', img: 'Fresas.jpg', imageFolder: 'img/fresas/', category: 'Cajas de Fresas', images: ['Fresas.jpg', 'IMG_0612.JPG'], contents: ['Fresas cubiertas de chocolate', 'Rosas eternas', 'Caja en forma de corazon', 'Lazo y tarjeta'], shipping: '0', prepTime: '3-4 horas', note: 'No incluye domicilio' },
@@ -1250,9 +1276,21 @@
              variants: [{ name: 'Con Girasoles', price: '145.000' }, { name: 'Con Rosas', price: '160.000' }] },
       207: { hasFlowers: true,  hasBalloons: false, hasFoods: false,
              variants: [{ name: 'Sin Fresas', price: '40.000' }, { name: 'Con Fresas', price: '80.000' }] },
-      208: { hasFlowers: true,  hasBalloons: false, hasFoods: false },
-      209: { hasFlowers: true,  hasBalloons: false, hasFoods: false },
+      208: { hasFlowers: true,  hasBalloons: false, hasFoods: false,
+             variants: [{ name: '22 rosas', price: '95.000' }, { name: '36 rosas', price: '180.000' },
+                        { name: '55 rosas', price: '230.000' }, { name: '75 rosas', price: '270.000' },
+                        { name: '95-100 rosas', price: '400.000' }, { name: '200 rosas', price: '750.000' }],
+             addons: [
+               { id: 'ferreros', name: '5 Ferreros', price: '25.000' },
+               { id: 'cinta', name: 'Cinta personalizada', price: '15.000', textLabel: 'Texto de la cinta', textPlaceholder: 'Ej: Feliz día mamá' },
+               { id: 'peluche', name: 'Peluche', group: true, hint: 'Modelos según disponibilidad',
+                 options: [{ name: '40 cm', price: '90.000' }, { name: '60 cm', price: '150.000' }, { name: '1 metro', price: '290.000' }] }
+             ] },
       210: { hasFlowers: true,  hasBalloons: false, hasFoods: false },
+      211: { hasFlowers: false, hasBalloons: false, hasFoods: false,
+             variants: [{ name: 'Talla S · 2 lirios', price: '95.000' }, { name: 'Talla M · 4 lirios', price: '125.000' },
+                        { name: 'Talla L · 6 lirios', price: '155.000', isSpecial: true, badge: '20% OFF' }],
+             variantImages: ['img/lirios/ramo-lirios-s.jpg', 'img/lirios/ramo-lirios-m.webp', 'img/lirios/ramo-lirios-l.webp'] },
       // Fresas / Cajas
       301: { hasFlowers: false, hasBalloons: false, hasFoods: true  },
       302: { hasFlowers: false, hasBalloons: false, hasFoods: true,
@@ -1316,7 +1354,7 @@
                 <button type="button" class="variant-card ${v.isSpecial ? 'variant-offer' : ''}" data-variant-index="${i}" onclick="selectVariant(${i})">
                   <div style="text-align:left;">
                     <div class="variant-name">${v.name}</div>
-                    ${v.isSpecial ? '<span class="variant-badge">OFERTA</span>' : ''}
+                    ${v.isSpecial ? `<span class="variant-badge">${v.badge || 'OFERTA'}</span>` : ''}
                   </div>
                   <span class="variant-price">$${v.price}</span>
                 </button>
@@ -1331,13 +1369,86 @@
       }
     }
 
-    function updatePriceFromVariant() {
-      const variantInput = document.getElementById('variantInput');
-      if (!variantInput) return;
+    // Adicionales (checkbox o grupo de tamaños); su precio se suma al de la variante
+    const addonState = {};
+
+    function renderAddonsField(cfg) {
+      const wrapper = document.getElementById('addonsWrapper');
+      if (!wrapper) return;
+      Object.keys(addonState).forEach((k) => delete addonState[k]);
+      if (!cfg.addons || !cfg.addons.length) { wrapper.innerHTML = ''; return; }
+      wrapper.innerHTML = `
+        <div class="config-field full" style="margin-bottom:8px;">
+          <label style="color:#b9677f;font-weight:800;display:block;">Adicionales (opcional)</label>
+          <div class="addon-list">
+            ${cfg.addons.map((a) => `
+              <div class="addon-item" data-addon="${a.id}">
+                <label class="addon-row">
+                  <input type="checkbox" data-addon-check="${a.id}">
+                  <span class="variant-name">${a.name}${a.hint ? `<small class="addon-hint">${a.hint}</small>` : ''}</span>
+                  ${a.group ? '<span class="variant-price">desde $' + a.options[0].price + '</span>' : `<span class="variant-price">+$${a.price}</span>`}
+                </label>
+                ${a.group ? `<div class="addon-sizes" style="display:none">${a.options.map((o, i) => `<button type="button" class="addon-size" data-addon-opt="${a.id}" data-i="${i}">${o.name}<b>+$${o.price}</b></button>`).join('')}</div>` : ''}
+                ${a.textLabel ? `<div class="addon-text"><label for="addonText-${a.id}">${a.textLabel}</label><input type="text" id="addonText-${a.id}" maxlength="40" placeholder="${a.textPlaceholder || ''}"></div>` : ''}
+              </div>`).join('')}
+          </div>
+          <div class="addon-total" id="addonTotal"></div>
+        </div>`;
+
+      const sync = () => {
+        cfg.addons.forEach((a) => {
+          const item = wrapper.querySelector(`[data-addon="${a.id}"]`);
+          const on = addonState[a.id] !== undefined;
+          item.classList.toggle('is-active', on);
+          item.querySelector('[data-addon-check]').checked = on;
+          const sizes = item.querySelector('.addon-sizes');
+          if (sizes) {
+            sizes.style.display = on ? '' : 'none';
+            sizes.querySelectorAll('.addon-size').forEach((b) => b.classList.toggle('is-active', on && Number(b.dataset.i) === addonState[a.id]));
+          }
+        });
+        updatePriceFromVariant();
+      };
+      wrapper.querySelectorAll('[data-addon-check]').forEach((cb) => cb.addEventListener('change', () => {
+        const a = cfg.addons.find((x) => x.id === cb.dataset.addonCheck);
+        if (cb.checked) addonState[a.id] = a.group ? 0 : true;
+        else delete addonState[a.id];
+        sync();
+        if (cb.checked && a.textLabel) { const inp = document.getElementById('addonText-' + a.id); if (inp) inp.focus(); }
+      }));
+      wrapper.querySelectorAll('[data-addon-opt]').forEach((b) => b.addEventListener('click', () => {
+        addonState[b.dataset.addonOpt] = Number(b.dataset.i);
+        sync();
+      }));
+      sync();
+    }
+
+    function getSelectedAddons() {
       const cfg = getProductConfig(currentProduct.id);
-      if (!cfg.variants) return;
-      const v = cfg.variants[parseInt(variantInput.value || '0', 10)];
-      if (v) document.getElementById('productPrice').textContent = `$${v.price}`;
+      return (cfg.addons || []).filter((a) => addonState[a.id] !== undefined).map((a) => {
+        const opt = a.group ? a.options[addonState[a.id]] : a;
+        const textInput = a.textLabel ? document.getElementById('addonText-' + a.id) : null;
+        const text = textInput ? (textInput.value || '').trim() : '';
+        return { id: a.id, label: a.group ? `${a.name} ${opt.name}` : a.name, price: parsePriceToNumber(opt.price), text, textLabel: a.textLabel || '' };
+      });
+    }
+
+    function getActiveBasePrice() {
+      const cfg = getProductConfig(currentProduct.id);
+      const variantInput = document.getElementById('variantInput');
+      if (cfg.variants && cfg.variants.length && variantInput) {
+        const v = cfg.variants[parseInt(variantInput.value || '0', 10)];
+        if (v) return v.price;
+      }
+      return currentProduct.price;
+    }
+
+    function updatePriceFromVariant() {
+      const base = parsePriceToNumber(getActiveBasePrice());
+      const extras = getSelectedAddons().reduce((s, a) => s + a.price, 0);
+      document.getElementById('productPrice').textContent = `$${formatCOP(base + extras)}`;
+      const totalEl = document.getElementById('addonTotal');
+      if (totalEl) totalEl.innerHTML = extras ? `Adicionales: +$${formatCOP(extras)} · Total <span>$${formatCOP(base + extras)}</span>` : '';
     }
 
     function selectVariant(index) {
@@ -1349,6 +1460,10 @@
         cards.forEach((card, i) => {
           card.classList.toggle('is-active', i === index);
         });
+        const cfgV = getProductConfig(currentProduct.id);
+        if (cfgV.variantImages && cfgV.variantImages[index] && cfgV.variantImages[index] !== currentMedia) {
+          setMainMedia(cfgV.variantImages[index]);
+        }
       }
     }
     // ────────────────────────────────────────────────────────────────────────────
@@ -1390,6 +1505,7 @@
       anchetas: 'anchetas.html',
       fresas: 'fresas.html',
       floristeria: 'floristeria.html',
+      vitrina: 'vitrina.html',
       tienda: 'tienda.html'
     };
 
@@ -1646,6 +1762,7 @@
       applyCustomizerConfig(cfg);
       setupRamoCisneColorCheckboxes();
       renderVariantField(cfg);
+      renderAddonsField(cfg);
       renderRelated();
     }
 
@@ -1729,7 +1846,14 @@
       const deliveryAddress = (document.getElementById('deliveryAddressInput').value || '').trim();
       const extraNotes = (document.getElementById('extraNotesInput').value || '').trim();
 
+      const addons = getSelectedAddons();
+      if (addons.length) {
+        activePrice = formatCOP(parsePriceToNumber(activePrice) + addons.reduce((s, a) => s + a.price, 0));
+      }
+      const addonsText = addons.map((a) => `${a.label} (+$${formatCOP(a.price)})${a.text ? `: "${a.text}"` : ''}`).join(', ');
+
       const missingRequired = [];
+      addons.forEach((a) => { if (a.textLabel && !a.text) missingRequired.push(a.textLabel); });
       if (!occasion) missingRequired.push('Ocasión');
       if (!recipientName) missingRequired.push('Nombre de quien recibe');
       if (!senderName) missingRequired.push('Nombre de quien envía');
@@ -1750,6 +1874,7 @@
 
       const configKey = JSON.stringify({
         variant: selectedVariantName,
+        addons: addonsText,
         deliveryType,
         occasion,
         recipientName,
@@ -1780,6 +1905,7 @@
           configKey,
           customization: {
             variant: selectedVariantName || null,
+            addons: addonsText || null,
             deliveryType,
             occasion,
             recipientName,
@@ -2019,6 +2145,21 @@
     initAnimatedPickers();
     toggleBalloonTypeVisibility();
     updateCartCount();
+
+    // Llegada desde la vitrina (?variante=N&pedir=1): deja elegida la variante
+    // y abre el formulario del pedido para completar los datos de entrega
+    (function () {
+      const v = parseInt(params.get('variante'), 10);
+      const cfgV = getProductConfig(currentProduct.id);
+      if (!Number.isNaN(v) && cfgV.variants && cfgV.variants[v]) selectVariant(v);
+      if (params.get('pedir') === '1') {
+        const dd = document.getElementById('customizerDropdown');
+        if (dd) {
+          dd.open = true;
+          setTimeout(() => dd.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+        }
+      }
+    })();
 
     window.trackEvent = window.trackEvent || function(name) {
       try {
